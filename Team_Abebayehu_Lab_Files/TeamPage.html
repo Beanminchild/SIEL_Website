@@ -208,12 +208,6 @@
       transform: translateY(-4px);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
     }
-    
-    .siel-profile-card:hover .siel-profile-photo img,
-    .siel-profile-card:focus-within .siel-profile-photo img,
-    .siel-profile-card.in-view .siel-profile-photo img {
-      transform: scale(1.1);
-    }
 
     .siel-profile-photo {
       position: absolute;
@@ -228,17 +222,6 @@
     }
 
     .siel-profile-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-
-    .siel-profile-photo {
-      inset: 0;
-    }
-    
-    .siel-profile-photo img {
       position: absolute;
       inset: 0;
       display: block;
@@ -247,6 +230,13 @@
       max-width: none;
       object-fit: cover;
       object-position: center 5%;
+      transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .siel-profile-card:hover .siel-profile-photo img,
+    .siel-profile-card:focus-within .siel-profile-photo img,
+    .siel-profile-card.in-view .siel-profile-photo img {
+      transform: scale(1.1);
     }
 
     .siel-profile-initials {
@@ -262,17 +252,6 @@
       z-index: -1;
       background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
       content: "";
-    }
-
-    .siel-profile-card:hover,
-    .siel-profile-card:focus-within {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
-    }
-
-    .siel-profile-card:hover .siel-profile-photo img,
-    .siel-profile-card:focus-within .siel-profile-photo img {
-      transform: scale(1.1);
     }
 
     .siel-profile-mail {
@@ -358,6 +337,22 @@
       width: 18px;
       height: 18px;
       fill: currentColor;
+    }
+
+    .siel-profile-socials a[aria-label="GitHub"] svg {
+      fill: url("#siel-team-github-gradient");
+    }
+
+    .siel-profile-socials a[aria-label="X"] {
+      color: #ea4c89 !important;
+    }
+
+    .siel-profile-socials a[aria-label="LinkedIn"] {
+      color: #0a66c2 !important;
+    }
+
+    .siel-profile-socials a[aria-label="Google Scholar"] {
+      color: #ffd966 !important;
     }
 
     .siel-profile-contact,
@@ -524,6 +519,13 @@
   </style>
 
   <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <linearGradient id="siel-team-github-gradient" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0" stop-color="#ff7a3d"></stop>
+        <stop offset="0.6" stop-color="#e1306c"></stop>
+        <stop offset="1" stop-color="#833ab4"></stop>
+      </linearGradient>
+    </defs>
     <symbol id="siel-icon-linkedin" viewBox="0 0 24 24">
       <path d="M5 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 5 0ZM.5 8h4v15h-4zM8 8h3.8v2.05h.06C12.4 8.86 14 7.6 16.4 7.6c4.1 0 4.9 2.7 4.9 6.2V23h-4v-8.2c0-1.95-.03-4.45-2.7-4.45-2.7 0-3.1 2.1-3.1 4.3V23h-4z"></path>
     </symbol>
@@ -571,7 +573,8 @@
           <h2>Our Lab Members</h2>
           <p>Reach out to a team member to learn more about their work.</p>
         </div>
-
+   <!-- Team member profiles -->
+    <!-- Daniel Abebayehu -->
         <div class="siel-team-grid">
           <article class="siel-profile-card" data-email="da3g@virginia.edu">
             <div class="siel-profile-photo">
@@ -596,13 +599,12 @@
               <div class="siel-profile-status" role="status" aria-live="polite"></div>
             </div>
           </article>
-
-          <!-- MARRY HARP -->
+  <!-- Mary Harp -->
           <article class="siel-profile-card" data-email="member02@virginia.edu">
             <div class="siel-profile-photo">
               <img src="https://abebayehu-lab.uvacreate.virginia.edu/public-git-repo/Team_Abebayehu_Lab_Files/maryharp_pfp.jpg" alt="Mrs. Mary Harp" loading="lazy">
             </div>
-            <a class="siel-profile-mail" href="mailto:member02@virginia.edu" aria-label="Email Team Member 02"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></a>
+            <a class="siel-profile-mail" href="mailto:member02@virginia.edu" aria-label="Email Mrs. Mary Harp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></a>
             <div class="siel-profile-info">
               <h3 class="siel-profile-name">Mrs. Mary Harp</h3><p class="siel-profile-role">Lab Manager</p>
               <div class="siel-profile-socials" aria-label="Social and academic links">
@@ -615,49 +617,48 @@
               <div class="siel-profile-status" role="status" aria-live="polite"></div>
             </div>
           </article>
-            <!-- MATTHEW KIBET -->
+ <!-- Matthew Kibet -->
           <article class="siel-profile-card" data-email="member03@virginia.edu">
             <div class="siel-profile-photo"><span class="siel-profile-initials">TM</span></div>
-            <a class="siel-profile-mail" href="mailto:member03@virginia.edu" aria-label="Email Team Member 03"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></a>
+            <a class="siel-profile-mail" href="mailto:member03@virginia.edu" aria-label="Email Matthew Kibet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></a>
             <div class="siel-profile-info">
-              <h3 class="siel-profile-name">Matthew Kibet</h3><p class="siel-profile-role">PH.D. Candidate</p>
+              <h3 class="siel-profile-name">Matthew Kibet</h3><p class="siel-profile-role">Ph.D. Candidate</p>
               <div class="siel-profile-socials" aria-label="Social and academic links">
                 <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#siel-icon-github"></use></svg></a>
                 <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#siel-icon-x"></use></svg></a>
                 <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#siel-icon-linkedin"></use></svg></a>
                 <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#siel-icon-scholar"></use></svg></a>
               </div>
-              <div class="siel-profile-actions"><a class="siel-profile-contact" href="mailto:member03@virginia.edu">Contact Us</a><button class="siel-profile-copy" type="button">Copy Email</button></div>
+              <div class="siel-profile-actions"><a class="siel-profile-contact" href="/research/#matthew-research">View Research</a><button class="siel-profile-copy" type="button">Copy Email</button></div>
               <div class="siel-profile-status" role="status" aria-live="polite"></div>
             </div>
           </article>
-
-            <!-- DANIELLE KLUNK -->
+  <!-- Danielle Klunk -->
           <article class="siel-profile-card" data-email="member04@virginia.edu">
-             <div class="siel-profile-photo">
+            <div class="siel-profile-photo">
               <img src="https://abebayehu-lab.uvacreate.virginia.edu/public-git-repo/Team_Abebayehu_Lab_Files/DanielleKlunk_pfp.JPG" alt="Danielle Klunk" loading="lazy">
             </div>
-            <a class="siel-profile-mail" href="mailto:member04@virginia.edu" aria-label="Email Team Member 04"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></a>
+            <a class="siel-profile-mail" href="mailto:member04@virginia.edu" aria-label="Email Danielle Klunk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></a>
             <div class="siel-profile-info">
-              <h3 class="siel-profile-name">Danielle Klunk</h3><p class="siel-profile-role">PH.D. Candidate </p>
+              <h3 class="siel-profile-name">Danielle Klunk</h3><p class="siel-profile-role">Ph.D. Candidate</p>
               <div class="siel-profile-socials" aria-label="Social and academic links">
                 <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#siel-icon-github"></use></svg></a>
                 <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#siel-icon-x"></use></svg></a>
                 <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#siel-icon-linkedin"></use></svg></a>
                 <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#siel-icon-scholar"></use></svg></a>
               </div>
-              <div class="siel-profile-actions"><a class="siel-profile-contact" href="mailto:member04@virginia.edu">Contact Us</a><button class="siel-profile-copy" type="button">Copy Email</button></div>
+              <div class="siel-profile-actions"><a class="siel-profile-contact" href="/research/#research-projects">Endometriosis</a><button class="siel-profile-copy" type="button">Copy Email</button></div>
               <div class="siel-profile-status" role="status" aria-live="polite"></div>
             </div>
           </article>
-            <!-- HALEY SUSSMAN -->
+ <!-- Haley Sussman -->
           <article class="siel-profile-card" data-email="member05@virginia.edu">
             <div class="siel-profile-photo">
               <img src="https://abebayehu-lab.uvacreate.virginia.edu/public-git-repo/Team_Abebayehu_Lab_Files/HaleySussman_pfp.jpg" alt="Haley Sussman" loading="lazy">
             </div>
-            <a class="siel-profile-mail" href="mailto:member05@virginia.edu" aria-label="Email Team Member 05"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></a>
+            <a class="siel-profile-mail" href="mailto:member05@virginia.edu" aria-label="Email Haley Sussman"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></a>
             <div class="siel-profile-info">
-              <h3 class="siel-profile-name">Haley Sussman</h3><p class="siel-profile-role">PH.D. Candidate</p>
+              <h3 class="siel-profile-name">Haley Sussman</h3><p class="siel-profile-role">Ph.D. Candidate</p>
               <div class="siel-profile-socials" aria-label="Social and academic links">
                 <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#siel-icon-github"></use></svg></a>
                 <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#siel-icon-x"></use></svg></a>
@@ -668,7 +669,7 @@
               <div class="siel-profile-status" role="status" aria-live="polite"></div>
             </div>
           </article>
-
+<!-- Team Member 06 -->
           <article class="siel-profile-card" data-email="member06@virginia.edu">
             <div class="siel-profile-photo"><span class="siel-profile-initials">TM</span></div>
             <a class="siel-profile-mail" href="mailto:member06@virginia.edu" aria-label="Email Team Member 06"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></a>
@@ -684,14 +685,14 @@
               <div class="siel-profile-status" role="status" aria-live="polite"></div>
             </div>
           </article>
-          <!-- GABRIELA ROS -->
+  <!-- Gabriela Ros -->
           <article class="siel-profile-card" data-email="member07@virginia.edu">
             <div class="siel-profile-photo">
               <img src="https://abebayehu-lab.uvacreate.virginia.edu/public-git-repo/Team_Abebayehu_Lab_Files/GabrielaRos_pfp.jpg" alt="Gabriela Ros" loading="lazy">
             </div>
-            <a class="siel-profile-mail" href="mailto:member07@virginia.edu" aria-label="Email Team Member 07"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></a>
+            <a class="siel-profile-mail" href="mailto:member07@virginia.edu" aria-label="Email Gabriela Ros"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></a>
             <div class="siel-profile-info">
-              <h3 class="siel-profile-name">Gabriela Ros</h3><p class="siel-profile-role">PH.D. Student</p>
+              <h3 class="siel-profile-name">Gabriela Ros</h3><p class="siel-profile-role">Ph.D. Student</p>
               <div class="siel-profile-socials" aria-label="Social and academic links">
                 <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#siel-icon-github"></use></svg></a>
                 <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#siel-icon-x"></use></svg></a>
@@ -703,6 +704,7 @@
             </div>
           </article>
 
+          <!-- Team Member 08 -->
           <article class="siel-profile-card" data-email="member08@virginia.edu">
             <div class="siel-profile-photo"><span class="siel-profile-initials">TM</span></div>
             <a class="siel-profile-mail" href="mailto:member08@virginia.edu" aria-label="Email Team Member 08"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></a>
@@ -801,19 +803,19 @@
         }
       });
 
-    const mobileViewport = window.matchMedia("(max-width: 767px)");
-    
-    if (mobileViewport.matches && "IntersectionObserver" in window) {
-      const profileObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          entry.target.classList.toggle("in-view", entry.isIntersecting);
+      const mobileViewport = window.matchMedia("(max-width: 767px)");
+
+      if (mobileViewport.matches && "IntersectionObserver" in window) {
+        const profileObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle("in-view", entry.isIntersecting);
+          });
+        }, { threshold: 0.5 });
+
+        root.querySelectorAll(".siel-profile-card").forEach((card) => {
+          profileObserver.observe(card);
         });
-      }, { threshold: 0.5 });
-    
-      root.querySelectorAll(".siel-profile-card").forEach((card) => {
-        profileObserver.observe(card);
-      });
-    }
+      }
 
       const fallbackCopy = (text) => {
         const textarea = document.createElement("textarea");
