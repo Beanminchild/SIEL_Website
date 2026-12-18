@@ -1,0 +1,110 @@
+name: Enforce PR Title Meets Semantic Versioning Standards
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - edited
+      - synchronize
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  enforce-pr-title:
+    # Use "prod" here instead if you have a self-hosted runner with that label.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Validate and comment
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        with:
+          script: |
+            const title = process.env.PR_TITLE;
+            const marker = "<!-- PR_TITLE_LINTER_COMMENT -->";
+            const types = "feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert";
+            const regex = new RegExp(`^(${types})(\\(.*\\))?(!)?(:\\s+)(.+)$`);
+            const match = title.match(regex);
+
+            const tags = await github.rest.repos.listTags({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              per_page: 1
+            });
+
+            const latestTag = tags.data.length > 0 ? tags.data[0].name : "v0.0.0";
+            const curVer = latestTag.replace(/^v/, "");
+            const [major, minor, patch] = curVer.split(".").map(Number);
+
+            let content = "";
+            let status = "pass";
+
+            if (match) {
+              const type = match[1];
+              const isBreaking = match[3] === "!";
+              let msg = "";
+
+              if (isBreaking) {
+                msg = `🚀 **Major Release**: This will trigger version **v${major + 1}.0.0**.`;
+              } else if (type === "feat") {
+                msg = `✨ **Minor Release**: This will trigger version **v${major}.${minor + 1}.0**.`;
+              } else if (type === "fix" || type === "perf") {
+                msg = `🐞 **Patch Release**: This will trigger version **v${major}.${minor}.${patch + 1}**.`;
+              } else {
+                msg = `♻️ **No Release**: The type \`${type}\` does not trigger a version bump.`;
+              }
+
+              content = `### ✅ PR Title Valid
+            **Current Version:** \`v${curVer}\`
+            ${msg}`;
+            } else {
+              status = "fail";
+              content = `### ❌ PR Title Invalid
+            Your title must follow Conventional Commit format:
+
+            | Change Type | Version Change | Example |
+            | :--- | :--- | :--- |
+            | **Patch** | \`0.0.1\` | \`fix: resolve memory leak\` |
+            | **Minor** | \`0.1.0\` | \`feat: add dark mode support\` |
+            | **Major** | \`1.0.0\` | \`feat!: remove deprecated API\` |
+
+            Types such as \`chore\`, \`docs\`, \`test\`, or \`ci\` do not trigger a release.`;
+            }
+
+            const body = `${marker}\n${content}`;
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number
+            });
+
+            const existingComment = comments.find(comment =>
+              comment.body.includes(marker)
+            );
+
+            if (existingComment) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existingComment.id,
+                body
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body
+              });
+            }
+
+            if (status === "fail") {
+              core.setFailed("PR title validation failed.");
+            }
