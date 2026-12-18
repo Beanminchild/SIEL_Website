@@ -14,3 +14,52 @@ content:
     type: file
     path: Team_Abebayehu_Lab_Files/TeamPage.html
     format: code
+  - name: team-content
+    label: Team members
+    type: file
+    path: _data/team.yml
+    fields:
+      - name: members
+        label: Members
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: role
+            label: Role
+            type: string
+          - name: email
+            label: Email
+            type: string
+          - name: photo
+            label: Photo path
+            type: string
+          - name: profile_id
+            label: Profile link ID
+            type: string
+            description: Keep existing IDs unchanged; other pages may link to them.
+          - name: initials
+            label: Initials if no photo
+            type: string
+          - name: research_url
+            label: Research page link
+            type: string
+          - name: socials
+            label: Social and academic links
+            type: object
+            fields:
+              - name: github
+                label: GitHub
+                type: string
+              - name: x
+                label: X
+                type: string
+              - name: linkedin
+                label: LinkedIn
+                type: string
+              - name: scholar
+                label: Google Scholar
+                type: string
