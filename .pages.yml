@@ -1,0 +1,16 @@
+content:
+  - name: home
+    label: Home
+    type: file
+    path: Home_Abebayehu_Lab_Files/HomePage.html
+    format: code
+  - name: research
+    label: Research
+    type: file
+    path: "Research_ Abebayehu_Lab_Files/Research.html"
+    format: code
+  - name: team
+    label: Team
+    type: file
+    path: Team_Abebayehu_Lab_Files/TeamPage.html
+    format: code
