@@ -800,203 +800,68 @@ permalink: /research/
         <p>Explore the questions our team is working to answer.</p>
       </div>
 
-      <div class="siel-research__grid">
-        <article class="siel-research__card" id="danielle-research">
-          <div class="siel-research__card-heading">
-            <span class="siel-research__case">Case 01</span>
-            <p class="siel-research__author">Danielle Klunk</p>
-            <h3>Endometriosis</h3>
-          </div>
-
-          <div class="siel-research__card-body">
-            <figure class="siel-research__figure">
-              <img src="https://abebayehu-lab.uvacreate.virginia.edu/public-git-repo/Research_%20Abebayehu_Lab_Files/dandiagram.png" alt="Illustration showing locations of endometriosis lesions" loading="lazy">
-              <figcaption>Ectopic uterine tissue and endometriosis lesions.</figcaption>
-            </figure>
-
-            <div class="siel-research__text">
-              <p>
-                Endometriosis affects 10% of reproductive-aged women but is underfunded and plagued
-                with misconceptions. Symptoms like severe pain, abnormal menstruation, and
-                infertility are often trivialized, resulting in an average diagnostic delay of
-                7 years. Characterized by ectopic uterine tissue (lesions), endometriosis is
-                diagnosed via laparoscopic surgery, which fails to detect 20% of deep tissue growths
-                driving inflammation and fibrosis. Treatments, which limit hormonal fluctuations,
-                force patients to choose between pain relief and fertility, but remain ineffective
-                for one in every five cases.
-              </p>
-
-              <p>
-                A major challenge in addressing endometriosis is the heterogeneity of lesions, both
-                between and within individuals. Lesions vary by location in their stromal
-                compartments, immune responses, and fibrotic markers, complicating efforts to
-                develop universal diagnostics or treatments. However, inflammation and fibrosis
-                are hallmarks across all lesions. We are investigating how fibroblasts in
-                endometriosis lesions interact with immune cells, contributing to dysregulated
-                immunity. Understanding these mechanisms could reveal new pathways for improving
-                diagnosis and treatment.
-              </p>
-
-              <a class="siel-research__link" href="/team/#danielle-profile">
-                View Researcher Profile →
-              </a>
+           <div class="siel-research__grid">
+        {% for case in site.data.research.cases %}
+          <article class="siel-research__card" id="{{ case.card_id | escape }}">
+            <div class="siel-research__card-heading">
+              {% if case.case_number %}
+                <span class="siel-research__case">{{ case.case_number | escape }}</span>
+              {% endif %}
+              {% if case.author %}
+                <p class="siel-research__author">{{ case.author | escape }}</p>
+              {% endif %}
+              <h3>{{ case.title | escape }}</h3>
             </div>
-          </div>
-        </article>
-
-        <article class="siel-research__card" id="haley-research">
-          <div class="siel-research__card-heading">
-            <span class="siel-research__case">Case 02</span>
-            <p class="siel-research__author">Hayley Sussman</p>
-            <h3>Idiopathic Pulmonary Fibrosis</h3>
-          </div>
-
-          <div class="siel-research__card-body">
-            <figure class="siel-research__figure">
-              <img src="https://abebayehu-lab.uvacreate.virginia.edu/public-git-repo/Research_%20Abebayehu_Lab_Files/hayleydiagram.png" alt="Illustration of healthy and fibrotic lung tissue" loading="lazy">
-              <figcaption>Illustration of lung fibrosis and active fibrogenesis.</figcaption>
-            </figure>
-
-            <div class="siel-research__text">
-              <p>
-                Idiopathic pulmonary fibrosis (IPF) is a fatal disease marked by the dense buildup
-                of scar tissue in the lungs with no known cause or lasting cure. Its prevalence
-                continues to rise globally, with up to 45.1 cases per 100,000 persons and a poor
-                prognosis: median survival following diagnosis is 3–4 years. Common
-                histopathological indicators include areas of active fibrogenesis known as
-                fibroblastic foci, which comprise concentrated regions of myofibroblasts and newly
-                synthesized ECM. Various immune and inflammatory markers are implicated in these
-                fibrotic regions. However, the distinct inflammatory pathways that elicit
-                pathogenic fibroblast subpopulations and their locations within diseased tissue
-                remain unclear, presenting challenges for diagnosis and treatment.
-              </p>
-
-              <p>
-                To decipher the mysteries surrounding IPF, we are identifying upregulated
-                inflammatory pathways in active sites of fibrosis to determine the best therapeutic
-                targets. Our lab is accomplishing this objective using integrated in-vivo and
-                multi-omic approaches.
-              </p>
-
-              <a class="siel-research__link" href="/team/#haley-profile">
-                View Researcher Profile →
-              </a>
+      
+            <div class="siel-research__card-body">
+              {% if case.image %}
+                <figure class="siel-research__figure">
+                  <img
+                    src="{{ case.image | escape }}"
+                    alt="{{ case.image_alt | default: case.title | escape }}"
+                    loading="lazy"
+                  >
+                  {% if case.image_caption %}
+                    <figcaption>{{ case.image_caption | escape }}</figcaption>
+                  {% endif %}
+                </figure>
+              {% else %}
+                <div class="siel-research__figure siel-research__figure--placeholder">
+                  Research image coming soon
+                </div>
+              {% endif %}
+      
+              <div class="siel-research__text">
+                {% if case.paragraph_one %}
+                  <p>{{ case.paragraph_one | escape }}</p>
+                {% endif %}
+                {% if case.paragraph_two %}
+                  <p>{{ case.paragraph_two | escape }}</p>
+                {% endif %}
+      
+                {% if case.profile_url %}
+                  <a class="siel-research__link" href="{{ case.profile_url | relative_url }}">
+                    {{ case.link_text | default: "View Researcher Profile →" | escape }}
+                  </a>
+                {% endif %}
+              </div>
             </div>
-          </div>
-        </article>
-
-        <article class="siel-research__card" id="matthew-research">
-          <div class="siel-research__card-heading">
-            <span class="siel-research__case">Case 03</span>
-            <p class="siel-research__author">Matthew Kibet</p>
-            <h3>Biomaterial-Mediated Fibrosis</h3>
-          </div>
-
-          <div class="siel-research__card-body">
-            <div class="siel-research__figure siel-research__figure--placeholder">
-              Research image coming soon
-            </div>
-
-            <div class="siel-research__text">
-              <p>
-                Biomaterials are widely used in medical implants, tissue engineering, and
-                regenerative medicine, but their interaction with surrounding tissues can trigger
-                fibrosis. This process involves excessive extracellular matrix deposition,
-                persistent inflammation, and the formation of scar-like tissue that can impair
-                tissue healing and compromise biomaterial function. Fibrosis is driven in part by
-                fibroblasts, which produce and remodel the extracellular matrix, and immune cells,
-                which regulate inflammation and tissue repair. Understanding how these cells
-                interact in response to biomaterials is essential for developing strategies to
-                prevent unwanted fibrosis.
-              </p>
-
-              <p>
-                A major challenge in preventing biomaterial-mediated fibrosis is understanding the
-                mechanisms that drive persistent fibroblast activation and dysregulated immune
-                responses. One key feature of fibrotic tissues is reduced expression of proteins
-                that normally regulate cellular behavior and maintain tissue homeostasis. Our
-                research investigates why these proteins are lost and how restoring them may
-                reduce fibrosis. Using hydrogel-based delivery systems, we aim to restore these
-                proteins and investigate their effects on fibroblast–immune cell interactions and
-                fibrotic responses.
-              </p>
-
-              <a class="siel-research__link" href="/team/#matthew-profile">
-                View Researcher Profile →
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="siel-research__card" id="jeremy-research">
-          <div class="siel-research__card-heading">
-            <span class="siel-research__case">Case 04</span>
-            <p class="siel-research__author">Jeremy Ortmann</p>
-            <h3>Pelvic Organ Prolapse</h3>
-          </div>
-
-          <div class="siel-research__card-body">
-            <div class="siel-research__figure siel-research__figure--placeholder">
-              Research image coming soon
-            </div>
-
-            <div class="siel-research__text">
-              <p>
-                Pelvic organ prolapse (POP) involves the descent of one or more pelvic organs from
-                their normal position.
-              </p>
-
-              <p>
-                Our research focuses on understanding the biomechanical and structural changes in
-                pelvic floor tissues.
-              </p>
-
-              <a class="siel-research__link" href="/team/#jeremy-profile">
-                View Full Research →
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="siel-research__card" id="gabriela-research">
-          <div class="siel-research__card-heading">
-            <span class="siel-research__case">Case 05</span>
-            <p class="siel-research__author">Gabriela Ros</p>
-            <h3>Comming Soon</h3>
-          </div>
-
-          <div class="siel-research__card-body">
-            <div class="siel-research__figure siel-research__figure--placeholder">
-              Research image coming soon
-            </div>
-
-            <div class="siel-research__text">
-              <p>
-                Pelvic organ prolapse (POP) involves the descent of one or more pelvic organs from
-                their normal position.
-              </p>
-
-              <p>
-                Our research focuses on understanding the biomechanical and structural changes in
-                pelvic floor tissues.
-              </p>
-
-              <a class="siel-research__link" href="/team/#gabriela-profile">
-                View Full Research →
-              </a>
-            </div>
-          </div>
-        </article>
+          </article>
+        {% endfor %}
       </div>
-    </section>
-  </main>
-
-  <footer class="siel-footer">
-    <div class="siel-container">
-      Stromal Immuno-Engineering Laboratory · University of Virginia · Website Developed by <a href="https://github.com/Beanminchild" target="_blank" rel="noopener noreferrer">Zach End</a>
-    </div>
-  </footer>
-</div>
+      </section>
+    </main>
+      
+        <footer class="siel-footer">
+          <div class="siel-container">
+            Stromal Immuno-Engineering Laboratory · University of Virginia ·
+            Website Developed by
+            <a href="https://github.com/Beanminchild"
+               target="_blank"
+               rel="noopener noreferrer">Zach End</a>
+          </div>
+        </footer>
+      </div>
 
 <script>
 function setupResearchPage() {

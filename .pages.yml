@@ -4,16 +4,66 @@ content:
     type: file
     path: Home_Abebayehu_Lab_Files/HomePage.html
     format: code
+
   - name: research
     label: Research
     type: file
     path: "Research_ Abebayehu_Lab_Files/Research.html"
     format: code
+
+  - name: research-content
+    label: Research cards
+    type: file
+    path: _data/research.yml
+    fields:
+      - name: cases
+        label: Research areas
+        type: object
+        list: true
+        fields:
+          - name: card_id
+            label: Card ID
+            type: string
+            required: true
+            description: Example: danielle-research
+          - name: case_number
+            label: Case number
+            type: string
+          - name: author
+            label: Researcher name
+            type: string
+          - name: title
+            label: Research title
+            type: string
+            required: true
+          - name: image
+            label: Research image path
+            type: string
+          - name: image_alt
+            label: Image description
+            type: string
+          - name: image_caption
+            label: Image caption
+            type: string
+          - name: paragraph_one
+            label: First paragraph
+            type: string
+          - name: paragraph_two
+            label: Second paragraph
+            type: string
+          - name: profile_url
+            label: Researcher profile URL
+            type: string
+          - name: link_text
+            label: Profile link text
+            type: string
+
   - name: team
     label: Team
     type: file
     path: Team_Abebayehu_Lab_Files/TeamPage.html
     format: code
+
   - name: team-content
     label: Team members
     type: file

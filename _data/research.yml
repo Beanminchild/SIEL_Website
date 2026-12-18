@@ -1,0 +1,101 @@
+cases:
+  - card_id: danielle-research
+    case_number: "Case 01"
+    author: Danielle Klunk
+    title: Endometriosis
+    image: https://abebayehu-lab.uvacreate.virginia.edu/public-git-repo/Research_%20Abebayehu_Lab_Files/dandiagram.png
+    image_alt: Illustration showing locations of endometriosis lesions
+    image_caption: Ectopic uterine tissue and endometriosis lesions.
+    paragraph_one: >-
+      Endometriosis affects 10% of reproductive-aged women but is underfunded and plagued
+      with misconceptions. Symptoms like severe pain, abnormal menstruation, and infertility
+      are often trivialized, resulting in an average diagnostic delay of 7 years.
+      Characterized by ectopic uterine tissue (lesions), endometriosis is diagnosed via
+      laparoscopic surgery, which fails to detect 20% of deep tissue growths driving
+      inflammation and fibrosis. Treatments, which limit hormonal fluctuations, force patients
+      to choose between pain relief and fertility, but remain ineffective for one in every
+      five cases.
+    paragraph_two: >-
+      A major challenge in addressing endometriosis is the heterogeneity of lesions, both
+      between and within individuals. Lesions vary by location in their stromal compartments,
+      immune responses, and fibrotic markers, complicating efforts to develop universal
+      diagnostics or treatments. However, inflammation and fibrosis are hallmarks across all
+      lesions. We are investigating how fibroblasts in endometriosis lesions interact with
+      immune cells, contributing to dysregulated immunity. Understanding these mechanisms
+      could reveal new pathways for improving diagnosis and treatment.
+    profile_url: /team/#danielle-profile
+    link_text: View Researcher Profile →
+
+  - card_id: haley-research
+    case_number: "Case 02"
+    author: Haley Sussman
+    title: Idiopathic Pulmonary Fibrosis
+    image: https://abebayehu-lab.uvacreate.virginia.edu/public-git-repo/Research_%20Abebayehu_Lab_Files/hayleydiagram.png
+    image_alt: Illustration of healthy and fibrotic lung tissue
+    image_caption: Illustration of lung fibrosis and active fibrogenesis.
+    paragraph_one: >-
+      Idiopathic pulmonary fibrosis (IPF) is a fatal disease marked by the dense buildup of scar
+      tissue in the lungs with no known cause or lasting cure. Its prevalence continues to rise
+      globally, with up to 45.1 cases per 100,000 persons and a poor prognosis: median survival
+      following diagnosis is 3–4 years. Common histopathological indicators include areas of
+      active fibrogenesis known as fibroblastic foci, which comprise concentrated regions of
+      myofibroblasts and newly synthesized ECM. Various immune and inflammatory markers are
+      implicated in these fibrotic regions. However, the distinct inflammatory pathways that
+      elicit pathogenic fibroblast subpopulations and their locations within diseased tissue
+      remain unclear, presenting challenges for diagnosis and treatment.
+    paragraph_two: >-
+      To decipher the mysteries surrounding IPF, we are identifying upregulated inflammatory
+      pathways in active sites of fibrosis to determine the best therapeutic targets. Our lab
+      is accomplishing this objective using integrated in-vivo and multi-omic approaches.
+    profile_url: /team/#haley-profile
+    link_text: View Researcher Profile →
+
+  - card_id: matthew-research
+    case_number: "Case 03"
+    author: Matthew Kibet
+    title: Biomaterial-Mediated Fibrosis
+    paragraph_one: >-
+      Biomaterials are widely used in medical implants, tissue engineering, and regenerative
+      medicine, but their interaction with surrounding tissues can trigger fibrosis. This
+      process involves excessive extracellular matrix deposition, persistent inflammation,
+      and the formation of scar-like tissue that can impair tissue healing and compromise
+      biomaterial function. Fibrosis is driven in part by fibroblasts, which produce and
+      remodel the extracellular matrix, and immune cells, which regulate inflammation and
+      tissue repair. Understanding how these cells interact in response to biomaterials is
+      essential for developing strategies to prevent unwanted fibrosis.
+    paragraph_two: >-
+      A major challenge in preventing biomaterial-mediated fibrosis is understanding the
+      mechanisms that drive persistent fibroblast activation and dysregulated immune responses.
+      One key feature of fibrotic tissues is reduced expression of proteins that normally
+      regulate cellular behavior and maintain tissue homeostasis. Our research investigates
+      why these proteins are lost and how restoring them may reduce fibrosis. Using
+      hydrogel-based delivery systems, we aim to restore these proteins and investigate their
+      effects on fibroblast–immune cell interactions and fibrotic responses.
+    profile_url: /team/#matthew-profile
+    link_text: View Researcher Profile →
+
+  - card_id: jeremy-research
+    case_number: "Case 04"
+    author: Jeremy Ortmann
+    title: Pelvic Organ Prolapse
+    paragraph_one: >-
+      Pelvic organ prolapse (POP) involves the descent of one or more pelvic organs from
+      their normal position.
+    paragraph_two: >-
+      Our research focuses on understanding the biomechanical and structural changes in
+      pelvic floor tissues.
+    profile_url: /team/#jeremy-profile
+    link_text: View Full Research →
+
+  - card_id: gabriela-research
+    case_number: "Case 05"
+    author: Gabriela Ros
+    title: Coming Soon
+    paragraph_one: >-
+      Pelvic organ prolapse (POP) involves the descent of one or more pelvic organs from
+      their normal position.
+    paragraph_two: >-
+      Our research focuses on understanding the biomechanical and structural changes in
+      pelvic floor tissues.
+    profile_url: /team/#gabriela-profile
+    link_text: View Full Research →
