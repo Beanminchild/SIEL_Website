@@ -2,15 +2,9 @@ members:
   - name: Dr. Daniel Abebayehu
     role: Principal Investigator
     email: da3g@virginia.edu
-    photo: ""
-    profile_id: ""
-    initials: "DA"
-    research_url: ""
+    initials: DA
     socials:
-      github: ""
-      x: ""
-      linkedin: ""
-      scholar: "https://scholar.google.com/citations?user=AGJx9cYAAAAJ&hl=en"
+      scholar: https://scholar.google.com/citations?user=AGJx9cYAAAAJ&hl=en
   - name: Danielle Klunk
     role: Ph.D. Candidate
     email: member04@virginia.edu
@@ -18,12 +12,6 @@ members:
     profile_id: danielle-profile
     initials: DK
     research_url: /research/#danielle-research
-    socials:
-      github: ""
-      x: ""
-      linkedin: ""
-      scholar: ""
-
   - name: Haley Sussman
     role: Ph.D. Candidate
     email: member05@virginia.edu
@@ -31,38 +19,18 @@ members:
     profile_id: haley-profile
     initials: HS
     research_url: /research/#haley-research
-    socials:
-      github: ""
-      x: ""
-      linkedin: ""
-      scholar: ""
-
   - name: Matthew Kibet
     role: Ph.D. Candidate
     email: member03@virginia.edu
-    photo: ""
     profile_id: matthew-profile
     initials: MK
     research_url: /research/#matthew-research
-    socials:
-      github: ""
-      x: ""
-      linkedin: ""
-      scholar: ""
-
   - name: Jeremy Ortmann
     role: Ph.D. Student
     email: member06@virginia.edu
-    photo: ""
     profile_id: jeremy-profile
     initials: JO
     research_url: /research/#jeremy-research
-    socials:
-      github: ""
-      x: ""
-      linkedin: ""
-      scholar: ""
-
   - name: Gabriela Ros
     role: Ph.D. Student
     email: member07@virginia.edu
@@ -70,8 +38,5 @@ members:
     profile_id: gabriela-profile
     initials: GR
     research_url: /research/#gabriela-research
-    socials:
-      github: ""
-      x: ""
-      linkedin: ""
-      scholar: ""
+  - name: "zachary bean "
+    role: Developer
