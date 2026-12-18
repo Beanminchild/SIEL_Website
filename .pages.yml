@@ -21,11 +21,11 @@ content:
         type: object
         list: true
         fields:
-          - name: card_id
-            label: Card ID
+          - name: research_id
+            label: Research ID
             type: string
             required: true
-            description: Example: danielle-research
+            description: "Example: danielle-research"
           - name: case_number
             label: Case number
             type: string

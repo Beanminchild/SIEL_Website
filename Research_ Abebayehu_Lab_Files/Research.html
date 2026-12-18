@@ -802,7 +802,7 @@ permalink: /research/
 
            <div class="siel-research__grid">
         {% for case in site.data.research.cases %}
-          <article class="siel-research__card" id="{{ case.card_id | escape }}">
+          <article class="siel-research__card" id="{{ case.research_id | escape }}">
             <div class="siel-research__card-heading">
               {% if case.case_number %}
                 <span class="siel-research__case">{{ case.case_number | escape }}</span>
