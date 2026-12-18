@@ -1,4 +1,6 @@
 members:
+  - name: "zachary bean "
+    role: Developer
   - name: Dr. Daniel Abebayehu
     role: Principal Investigator
     email: da3g@virginia.edu
@@ -38,5 +40,3 @@ members:
     profile_id: gabriela-profile
     initials: GR
     research_url: /research/#gabriela-research
-  - name: "zachary bean "
-    role: Developer
