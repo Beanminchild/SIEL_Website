@@ -1,5 +1,5 @@
 cases:
-  - card_id: danielle-research
+  - research_id: danielle-research
     case_number: "Case 01"
     author: Danielle Klunk
     title: Endometriosis
@@ -26,9 +26,9 @@ cases:
     profile_url: /team/#danielle-profile
     link_text: View Researcher Profile →
 
-  - card_id: haley-research
+  - research_id: haley-research
     case_number: "Case 02"
-    author: Haley Sussman
+    author: Hayley Sussman
     title: Idiopathic Pulmonary Fibrosis
     image: https://abebayehu-lab.uvacreate.virginia.edu/public-git-repo/Research_%20Abebayehu_Lab_Files/hayleydiagram.png
     image_alt: Illustration of healthy and fibrotic lung tissue
@@ -50,7 +50,7 @@ cases:
     profile_url: /team/#haley-profile
     link_text: View Researcher Profile →
 
-  - card_id: matthew-research
+  - research_id: matthew-research
     case_number: "Case 03"
     author: Matthew Kibet
     title: Biomaterial-Mediated Fibrosis
@@ -74,7 +74,7 @@ cases:
     profile_url: /team/#matthew-profile
     link_text: View Researcher Profile →
 
-  - card_id: jeremy-research
+  - research_id: jeremy-research
     case_number: "Case 04"
     author: Jeremy Ortmann
     title: Pelvic Organ Prolapse
@@ -87,7 +87,7 @@ cases:
     profile_url: /team/#jeremy-profile
     link_text: View Full Research →
 
-  - card_id: gabriela-research
+  - research_id: gabriela-research
     case_number: "Case 05"
     author: Gabriela Ros
     title: Coming Soon
