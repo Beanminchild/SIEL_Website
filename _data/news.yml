@@ -1,5 +1,7 @@
 updates:
-  - heading: "New publication"
-    text: "Our latest research is now available..."
-  - heading: "Lab update"
-    text: "..."
+  - heading: New publication
+    text: Our latest research is now available...
+  - heading: Lab update
+    text: ...
+  - heading: Hello World
+    text: Testing my new science tweet feature!
