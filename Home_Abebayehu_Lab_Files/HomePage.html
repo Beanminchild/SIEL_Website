@@ -1243,21 +1243,19 @@ permalink: /
           <p>Updates from the lab will be added here.</p>
         </div>
 
+      {% assign visible_news = site.data.news.updates | slice: 0, 6 %}
         <div class="siel-grid">
-          <article class="siel-card siel-news-card">
-            <p class="siel-news-label">News placeholder</p>
-            <h3>New lab update coming soon</h3>
-            <p>Use this card for a publication announcement, team update, or event.</p>
-          </article>
-
-          <article class="siel-card siel-news-card">
-            <p class="siel-news-label">News placeholder</p>
-            <h3>Recent research and events</h3>
-            <p>Replace this text with your next lab news item.</p>
-          </article>
+          {% for item in visible_news %}
+            <article class="siel-card siel-news-card">
+              <p class="siel-news-label">Lab update</p>
+              <h3>{{ item.heading | escape }}</h3>
+              <p>{{ item.text | escape }}</p>
+            </article>
+          {% endfor %}
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
     <section class="siel-section" id="contact">
       <div class="siel-container">
