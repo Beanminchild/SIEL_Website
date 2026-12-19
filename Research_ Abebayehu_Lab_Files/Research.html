@@ -817,7 +817,7 @@ permalink: /research/
               {% if case.image %}
                 <figure class="siel-research__figure">
                   <img
-                    src="{{ case.image | escape }}"
+                    src="{{ case.image | relative_url | escape }}"
                     alt="{{ case.image_alt | default: case.title | escape }}"
                     loading="lazy"
                   >

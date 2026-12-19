@@ -41,8 +41,8 @@ content:
             type: string
             required: true
           - name: image
-            label: Research image path
-            type: string
+            label: Research Diagram
+            type: image
           - name: image_alt
             label: Image description
             type: string
@@ -86,8 +86,8 @@ content:
             label: Email
             type: string
           - name: photo
-            label: Photo path
-            type: string         
+            label: Profile Photo
+            type: image        
           - name: initials
             label: Initials if no photo
             type: string         
