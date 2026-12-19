@@ -405,8 +405,8 @@ permalink: /team/
     }
 
     .siel-lab-gallery {
-      width: 100vw;
-      margin-left: calc(50% - 50vw);
+      width: 100%;
+      margin-left: 0;
       overflow: hidden;
       padding: 52px 0 64px;
       border-block: 1px solid var(--border);
@@ -488,8 +488,8 @@ permalink: /team/
       color: var(--muted);
     }
     
-    .siel-lab-gallery:hover .siel-lab-gallery__track,
-    .siel-lab-gallery:focus-within .siel-lab-gallery__track,
+    .siel-lab-gallery__viewport:hover .siel-lab-gallery__track,
+    .siel-lab-gallery__viewport:focus-within .siel-lab-gallery__track,
     .siel-lab-gallery.is-paused .siel-lab-gallery__track {
       animation-play-state: paused;
     }
@@ -831,8 +831,7 @@ permalink: /team/
         </div>
     
         <div class="siel-lab-gallery__controls">
-          <button type="button" data-gallery-prev aria-label="Previous photos">←</button>
-          <button type="button" data-gallery-pause aria-pressed="false">Pause motion</button>
+          <button type="button" data-gallery-prev aria-label="Previous photos">←</button>         
           <button type="button" data-gallery-next aria-label="Next photos">→</button>
         </div>
     
@@ -843,18 +842,16 @@ permalink: /team/
           aria-label="Lab photos. Use the left and right arrow keys to browse."
         >
           <div class="siel-lab-gallery__track" data-gallery-track>
-            {% for group_index in (1..2) %}
-              <div class="siel-lab-gallery__group"{% if forloop.last %} aria-hidden="true"{% endif %}>
-                {% for photo in gallery_photos %}
-                  <figure class="siel-lab-gallery__slide">
-                    <img src="{{ photo.image | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy">
-                    {% if photo.caption %}
-                      <figcaption>{{ photo.caption | escape }}</figcaption>
-                    {% endif %}
-                  </figure>
-                {% endfor %}
-              </div>
-            {% endfor %}
+            <div class="siel-lab-gallery__group">
+              {% for photo in gallery_photos %}
+                <figure class="siel-lab-gallery__slide">
+                  <img src="{{ photo.image | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy">
+                  {% if photo.caption %}
+                    <figcaption>{{ photo.caption | escape }}</figcaption>
+                  {% endif %}
+                </figure>
+              {% endfor %}
+            </div>
           </div>
           </div>
           </section>
