@@ -28,6 +28,21 @@ permalink: /research/
 }
 
 
+.siel-research__hero-card {
+  position: relative;
+  isolation: isolate;
+  width: min(760px, 100%);
+  overflow: hidden;
+  padding: 36px;
+  border: 1px solid var(--research-border);
+  border-radius: 18px;
+  background: rgba(12, 17, 21, 0.56);
+  box-shadow: none;
+  color: #fff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
 
 
 @media (max-width: 720px) {
@@ -113,18 +128,8 @@ permalink: /research/
 }
 
 .siel-research__hero-card {
-  position: relative;
-  isolation: isolate;
-  width: min(920px, calc(100% - 24px));
-  overflow: hidden;
-  padding: 40px 32px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-  color: #fff;
-  backdrop-filter: blur(10px) saturate(1.05);
-  -webkit-backdrop-filter: blur(10px) saturate(1.05);
+  width: 100%;
+  padding: 28px 20px;
 }
 
 .siel-research__hero-card::before {
@@ -623,7 +628,7 @@ permalink: /research/
     style="--research-hero-image: url('{{ site.data.hero_images.research.desktop | relative_url }}');
            --research-hero-mobile-image: url('{{ site.data.hero_images.research.mobile | relative_url }}');">
     <div class="siel-research__hero-card">
-      <p class="siel-research__eyebrow">Stromal Immuno-Engineering Laboratory @ UVA</p>
+      <p class="siel-research__eyebrow">Stromal Immuno-Engineering Laboratory · UVA</p>
       <h1>Explore Our Research</h1>
       <p class="siel-research__hero-copy">
         Investigating the mechanisms of fibrosis and developing new ways to understand it.
