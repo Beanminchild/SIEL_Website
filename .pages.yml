@@ -1,3 +1,11 @@
+media:
+  input: assets/lab-photos
+  output: /assets/lab-photos
+  extensions:
+    - jpg
+    - jpeg
+    - png
+    - webp
 content:
   - name: home
     label: Home
@@ -100,7 +108,7 @@ content:
                 label: Google Scholar
                 type: string
   - name: lab-gallery
-    label: Lab photo carousel
+    label: Lab photos carousel
     type: file
     path: _data/lab_photos.yml
     fields:
@@ -111,14 +119,8 @@ content:
         fields:
           - name: image
             label: Photo
-            type: image
-            options:
-              path: assets/lab-photos
-              extensions:
-                - jpg
-                - jpeg
-                - png
-                - webp
+            type: image           
+              
           - name: alt
             label: Image description
             type: string
