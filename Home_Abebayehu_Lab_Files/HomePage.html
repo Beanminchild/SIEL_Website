@@ -65,63 +65,7 @@ permalink: /
       margin-inline: auto;
     }
 
-    /* Navigation */
-    .siel-header {
-      position: relative;
-      z-index: 5;
-      border-bottom: 1px solid var(--siel-border);
-      background: rgba(10, 14, 17, 0.88);
-    }
-
-    .siel-header-inner {
-      min-height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .siel-brand {
-      color: var(--siel-text) !important;
-      font-size: 1.05rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .siel-nav-toggle {
-      display: none;
-      border: 1px solid var(--siel-border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      color: var(--siel-text);
-      background: transparent;
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .siel-nav-toggle--floating {
-      display: none;
-    }
-
-
-    .siel-nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .siel-nav-links a {
-      color: var(--siel-text) !important;
-      font-size: 0.95rem;
-      text-decoration: none;
-    }
-
-    .siel-nav-links a:hover {
-      color: var(--siel-accent) !important;
-    }
+   
 
     /* Animated hero background */
     .siel-hero {
@@ -1057,21 +1001,7 @@ permalink: /
 
     @media (max-width: 720px) {
 
-      .siel-nav-toggle--floating {
-         display: inline-block;
-         position: fixed;
-         z-index: 30;
-         left: 50%;
-        bottom: calc(5px + env(safe-area-inset-bottom));
-        transform: translateX(-50%);
-    padding: 12px 20px;
-    border: 1px solid var(--siel-border);
-    border-radius: 999px;
-    background: #151a1e;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-    opacity: 0.92;
-    backdrop-filter: blur(10px) 
-      }
+      
       
       .siel-header-inner {
         min-height: 60px;
@@ -1106,14 +1036,6 @@ permalink: /
         display: flex;
       }
 
-      .siel-nav-links li + li {
-        border-top: 1px solid var(--siel-border);
-      }
-
-      .siel-nav-links a {
-        display: block;
-        padding: 11px 0;
-      }
 
       .siel-hero {
         min-height: 380px;
@@ -1175,25 +1097,7 @@ permalink: /
     }
   </style>
 
-  <header class="siel-header">
-    <div class="siel-container siel-header-inner">
-      <a class="siel-brand" href="#siel-home">SIEL · UVA</a>
-
-      <button class="siel-nav-toggle" type="button" aria-expanded="false" aria-controls="siel-navigation">
-        Menu
-      </button>
-
-      <nav aria-label="Main navigation">
-        <ul class="siel-nav-links" id="siel-navigation">
-          <li><a href="/research">Research</a></li>
-          <li><a href="/team">Team</a></li>
-          <li><a href="#publication">Publication</a></li>
-          <li><a href="#news">News</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  
   
     <button class="siel-nav-toggle siel-nav-toggle--floating" type="button" aria-expanded="false" aria-controls="siel-navigation">
     Menu
@@ -1480,63 +1384,34 @@ permalink: /
     (() => {
       const root = document.currentScript.closest(".siel-home");
       if (!root) return;
-      const header = root.querySelector(".siel-header");
-      const toggles = root.querySelectorAll(".siel-nav-toggle");
-      const navigation = root.querySelector(".siel-nav-links");
-      
-      if (toggles.length && navigation) {
-        root.classList.add("js-ready");
-        header?.classList.add("js-ready");
-      
-        const setMenuOpen = (isOpen) => {
-          toggles.forEach((toggle) => {
-            toggle.setAttribute("aria-expanded", String(isOpen));
-            toggle.textContent = isOpen ? "Close" : "Menu";
   
-          });
-          navigation.classList.toggle("is-open", isOpen);
-        };
-      
-        toggles.forEach((toggle) => {
-          toggle.addEventListener("click", () => {
-            setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
-          });
-        });
-      
-        navigation.addEventListener("click", (event) => {
-          if (event.target instanceof Element && event.target.closest("a")) {
-            setMenuOpen(false);
-          }
-        });
-      }
-
       const animatedButtons = root.querySelectorAll(
         ".duckify-unique .button, .duck-cta-scope .learn-more"
       );
-
+  
       const mobileViewport = window.matchMedia("(max-width: 767px)");
-      
+  
       if (mobileViewport.matches && "IntersectionObserver" in window) {
         const buttonObserver = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             entry.target.classList.toggle("in-view", entry.isIntersecting);
           });
         }, { threshold: 0.5 });
-      
+  
         animatedButtons.forEach((button) => buttonObserver.observe(button));
       }
-
+  
       const copyButton = root.querySelector(".siel-profile-copy");
       const copyStatus = root.querySelector(".siel-profile-status");
       const email = "da3g@virginia.edu";
       let tooltipTimer;
-
+  
       if (copyButton && copyStatus) {
         const showCopyMessage = (message) => {
           copyButton.dataset.tooltip = message;
           copyButton.classList.add("show-tooltip");
           copyStatus.textContent = message;
-
+  
           window.clearTimeout(tooltipTimer);
           tooltipTimer = window.setTimeout(() => {
             copyButton.classList.remove("show-tooltip");
@@ -1544,7 +1419,7 @@ permalink: /
             copyStatus.textContent = "";
           }, 1800);
         };
-
+  
         const fallbackCopy = () => {
           const textarea = document.createElement("textarea");
           textarea.value = email;
@@ -1553,12 +1428,12 @@ permalink: /
           textarea.style.opacity = "0";
           document.body.appendChild(textarea);
           textarea.select();
-
+  
           const copied = document.execCommand("copy");
           textarea.remove();
           return copied;
         };
-
+  
         copyButton.addEventListener("click", async () => {
           try {
             if (navigator.clipboard && window.isSecureContext) {
@@ -1566,7 +1441,7 @@ permalink: /
               showCopyMessage("Email copied");
               return;
             }
-
+  
             showCopyMessage(
               fallbackCopy() ? "Email copied" : "Could not copy email"
             );

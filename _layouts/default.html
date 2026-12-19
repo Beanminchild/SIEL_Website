@@ -4,19 +4,211 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title }} | SIEL · UVA</title>
-    <style>
+  <script>document.documentElement.classList.add("js");</script>
+  <style>
     html,
     body {
       min-height: 100%;
       margin: 0;
     }
-  
+
     body {
       min-height: 100vh;
+    }
+
+    .siel-container {
+      width: min(1120px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .siel-header {
+      position: relative;
+      z-index: 5;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      color: #f4f7fa;
+      background: rgba(10, 14, 17, 0.92);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .siel-header-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .siel-brand {
+      color: #f4f7fa;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .siel-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .siel-nav-links a {
+      color: #f4f7fa;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    .siel-nav-links a:hover {
+      color: #8edcf5;
+    }
+
+    .siel-nav-toggle {
+      display: none;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      color: #f4f7fa;
+      background: #151a1e;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .siel-nav-toggle--floating {
+      display: none;
+    }
+
+    .siel-header a:focus-visible,
+    .siel-header button:focus-visible,
+    .siel-nav-toggle--floating:focus-visible {
+      outline: 3px solid #8edcf5;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 720px) {
+      .siel-header-inner {
+        min-height: 60px;
+      }
+
+      .siel-nav-toggle {
+        display: inline-block;
+      }
+
+      .siel-nav-toggle--floating {
+        position: fixed;
+        z-index: 30;
+        bottom: calc(8px + env(safe-area-inset-bottom));
+        left: 50%;
+        display: inline-block;
+        transform: translateX(-50%);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      }
+
+      .siel-nav-links {
+        position: fixed;
+        z-index: 29;
+        right: 16px;
+        bottom: calc(76px + env(safe-area-inset-bottom));
+        left: 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        width: min(320px, calc(100vw - 32px));
+        max-height: 60vh;
+        overflow-y: auto;
+        margin-inline: auto;
+        padding: 8px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        background: #151a1e;
+      }
+
+      html.js .siel-nav-links {
+        display: none;
+      }
+
+      html.js .siel-nav-links.is-open {
+        display: flex;
+      }
+
+      .siel-nav-links li + li {
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .siel-nav-links a {
+        display: block;
+        padding: 11px 0;
+      }
     }
   </style>
 </head>
 <body>
+  <header class="siel-header">
+    <div class="siel-container siel-header-inner">
+      <a class="siel-brand" href="{{ '/' | relative_url }}">SIEL · UVA</a>
+
+      <button
+        class="siel-nav-toggle"
+        type="button"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="siel-navigation"
+      >Menu</button>
+
+      <nav aria-label="Main navigation">
+        <ul class="siel-nav-links" id="siel-navigation">
+          <li><a href="{{ '/research/' | relative_url }}#research-projects">Research</a></li>
+          <li><a href="{{ '/team/' | relative_url }}#team">Team</a></li>
+          <li><a href="{{ '/' | relative_url }}#publication">Publication</a></li>
+          <li><a href="{{ '/' | relative_url }}#news">News</a></li>
+          <li><a href="{{ '/' | relative_url }}#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <button
+    class="siel-nav-toggle siel-nav-toggle--floating"
+    type="button"
+    data-nav-toggle
+    aria-expanded="false"
+    aria-controls="siel-navigation"
+  >Menu</button>
+
   {{ content }}
+
+  <script>
+    const navigation = document.getElementById("siel-navigation");
+    const toggles = document.querySelectorAll("[data-nav-toggle]");
+
+    if (navigation && toggles.length) {
+      const setMenuOpen = (isOpen) => {
+        navigation.classList.toggle("is-open", isOpen);
+        toggles.forEach((toggle) => {
+          toggle.setAttribute("aria-expanded", String(isOpen));
+          toggle.textContent = isOpen ? "Close" : "Menu";
+        });
+      };
+
+      toggles.forEach((toggle) => {
+        toggle.addEventListener("click", () => {
+          setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
+        });
+      });
+
+      navigation.addEventListener("click", (event) => {
+        if (event.target instanceof Element && event.target.closest("a")) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") setMenuOpen(false);
+      });
+    }
+  </script>
 </body>
 </html>

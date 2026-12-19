@@ -27,54 +27,6 @@ permalink: /research/
   overflow-x: hidden;
 }
 
-/* Navigation */
-.siel-research .siel-header {
-  position: relative;
-  z-index: 5;
-  border-bottom: 1px solid var(--research-border);
-  background: rgba(10, 14, 17, 0.88);
-}
-
-.siel-research .siel-header-inner {
-  min-height: 68px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.siel-research .siel-brand {
-  color: var(--research-text) !important;
-  font-size: 1.05rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.siel-research .siel-nav-toggle {
-  display: none;
-  border: 1px solid var(--research-border);
-  border-radius: 8px;
-  padding: 8px 12px;
-  color: var(--research-text);
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-}
-
-.siel-research .siel-nav-links {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.siel-research .siel-nav-links a {
-  color: var(--research-text) !important;
-  font-size: 0.95rem;
-  text-decoration: none;
-}
 
 .siel-research .siel-nav-links a:hover {
   color: var(--research-accent) !important;
@@ -712,27 +664,7 @@ permalink: /research/
 </style>
 
 <div class="siel-research">
-  <header class="siel-header">
-    <div class="siel-container siel-header-inner">
-      <a class="siel-brand" href="/">
-        SIEL · UVA
-      </a>
-
-      <button class="siel-nav-toggle" type="button" aria-expanded="false" aria-controls="siel-navigation">
-        Menu
-      </button>
-
-      <nav aria-label="Main navigation">
-        <ul class="siel-nav-links" id="siel-navigation">
-          <li><a href="#research-projects">Research</a></li>
-          <li><a href="/team">Team</a></li>
-          <li><a href="https://uva.theopenscholar.com/abebayehu-lab/#publication">Publication</a></li>
-          <li><a href="https://uva.theopenscholar.com/abebayehu-lab/#news">News</a></li>
-          <li><a href="https://uva.theopenscholar.com/abebayehu-lab/#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  
 
   <!-- Keep your existing Research hero and page content here. -->
 
@@ -865,43 +797,5 @@ permalink: /research/
       </div>
 
 <script>
-function setupResearchPage() {
-  const page = document.querySelector(".siel-research");
-  if (!page) return;
 
-  const header = page.querySelector(".siel-header");
-  const toggles = page.querySelectorAll(".siel-nav-toggle");
-  const navigation = header?.querySelector(".siel-nav-links");
-
-  if (!header || !toggles.length || !navigation) return;
-
-  page.classList.add("js-ready");
-  header.classList.add("js-ready");
-
-  const setMenuOpen = (isOpen) => {
-    toggles.forEach((toggle) => {
-      toggle.setAttribute("aria-expanded", String(isOpen));
-      toggle.textContent = isOpen ? "Close" : "Menu";
-    });
-    navigation.classList.toggle("is-open", isOpen);
-  };
-
-  toggles.forEach((toggle) => {
-    toggle.addEventListener("click", () => {
-      setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
-    });
-  });
-
-  navigation.addEventListener("click", (event) => {
-    if (event.target instanceof Element && event.target.closest("a")) {
-      setMenuOpen(false);
-    }
-  });
-}
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", setupResearchPage);
-} else {
-  setupResearchPage();
-}
 </script>
