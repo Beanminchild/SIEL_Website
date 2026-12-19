@@ -70,7 +70,7 @@ content:
 
 
   - name: research-content
-    label: Research cards
+    label: Research Summary cards
     type: file
     path: _data/research.yml
     fields:
@@ -116,7 +116,7 @@ content:
     format: code
 
   - name: team-content
-    label: Team members
+    label: Team members Profiles
     type: file
     path: _data/team.yml
     fields:
