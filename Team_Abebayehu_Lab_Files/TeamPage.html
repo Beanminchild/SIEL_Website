@@ -404,6 +404,149 @@ permalink: /team/
       text-align: center;
     }
 
+    .siel-lab-gallery {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      overflow: hidden;
+      padding: 52px 0 64px;
+      border-block: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(10, 14, 17, 0.72), rgba(31, 35, 38, 0.92));
+    }
+    
+    .siel-lab-gallery__heading {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto 24px;
+      text-align: center;
+    }
+    
+    .siel-lab-gallery__heading h2 {
+      margin-bottom: 8px;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+    }
+    
+    .siel-lab-gallery__heading p:last-child {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+    
+    .siel-lab-gallery__controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .siel-lab-gallery__controls button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid rgba(142, 220, 245, 0.55);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(12, 17, 21, 0.85);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    
+    .siel-lab-gallery__viewport {
+      overflow: hidden;
+    }
+    
+    .siel-lab-gallery__track {
+      display: flex;
+      width: max-content;
+      animation: siel-lab-gallery-scroll 48s linear infinite;
+    }
+    
+    .siel-lab-gallery__group {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 18px;
+      padding-right: 18px;
+    }
+    
+    .siel-lab-gallery__slide {
+      flex: 0 0 clamp(300px, 38vw, 460px);
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(12, 17, 21, 0.9);
+    }
+    
+    .siel-lab-gallery__slide img {
+      display: block;
+      width: 100%;
+      height: clamp(260px, 34vw, 380px);
+      object-fit: cover;
+    }
+    
+    .siel-lab-gallery__slide figcaption {
+      padding: 12px 16px;
+      color: var(--muted);
+    }
+    
+    .siel-lab-gallery:hover .siel-lab-gallery__track,
+    .siel-lab-gallery:focus-within .siel-lab-gallery__track,
+    .siel-lab-gallery.is-paused .siel-lab-gallery__track {
+      animation-play-state: paused;
+    }
+    
+    @keyframes siel-lab-gallery-scroll {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+    
+    @media (max-width: 720px) {
+      .siel-lab-gallery {
+        width: 100%;
+        margin-left: 0;
+        padding: 40px 0 48px;
+      }
+    
+      .siel-lab-gallery__heading {
+        width: calc(100% - 32px);
+      }
+    
+      .siel-lab-gallery__viewport {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+    
+      .siel-lab-gallery__viewport::-webkit-scrollbar {
+        display: none;
+      }
+    
+      .siel-lab-gallery__track {
+        animation: none;
+        transform: none;
+      }
+    
+      .siel-lab-gallery__group {
+        gap: 12px;
+        padding: 0 9vw;
+      }
+    
+      .siel-lab-gallery__group[aria-hidden="true"] {
+        display: none;
+      }
+    
+      .siel-lab-gallery__slide {
+        flex-basis: min(82vw, 380px);
+        scroll-snap-align: center;
+      }
+    
+      .siel-lab-gallery__slide img {
+        height: clamp(240px, 55vh, 360px);
+      }
+    }
+
     @media (max-width: 900px) {
       .siel-team-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -488,9 +631,11 @@ permalink: /team/
       }
     }
 
-        .siel-profile-card.profile-highlight {
+      .siel-profile-card.profile-highlight {
       animation: siel-profile-highlight 1.2s ease-in-out 3;
     }
+
+   
     
     @keyframes siel-profile-highlight {
       0%, 100% {
@@ -676,6 +821,44 @@ permalink: /team/
         
       </div>
     </section>
+    {% assign gallery_photos = site.data.lab_photos.photos %}
+    {% if gallery_photos and gallery_photos.size > 0 %}
+      <section class="siel-lab-gallery" aria-labelledby="siel-lab-gallery-title">
+        <div class="siel-lab-gallery__heading">
+          <p class="siel-eyebrow">Inside the Lab</p>
+          <h2 id="siel-lab-gallery-title">Lab Moments</h2>
+          <p>A look at our people, research, and community.</p>
+        </div>
+    
+        <div class="siel-lab-gallery__controls">
+          <button type="button" data-gallery-prev aria-label="Previous photos">←</button>
+          <button type="button" data-gallery-pause aria-pressed="false">Pause motion</button>
+          <button type="button" data-gallery-next aria-label="Next photos">→</button>
+        </div>
+    
+        <div
+          class="siel-lab-gallery__viewport"
+          data-gallery-viewport
+          tabindex="0"
+          aria-label="Lab photos. Use the left and right arrow keys to browse."
+        >
+          <div class="siel-lab-gallery__track" data-gallery-track>
+            {% for group_index in (1..2) %}
+              <div class="siel-lab-gallery__group"{% if forloop.last %} aria-hidden="true"{% endif %}>
+                {% for photo in gallery_photos %}
+                  <figure class="siel-lab-gallery__slide">
+                    <img src="{{ photo.image | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy">
+                    {% if photo.caption %}
+                      <figcaption>{{ photo.caption | escape }}</figcaption>
+                    {% endif %}
+                  </figure>
+                {% endfor %}
+              </div>
+            {% endfor %}
+          </div>
+          </div>
+          </section>
+        {% endif %}
   </main>
 
   <footer class="siel-footer">

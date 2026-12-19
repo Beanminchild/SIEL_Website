@@ -99,3 +99,29 @@ content:
               - name: scholar
                 label: Google Scholar
                 type: string
+  - name: lab-gallery
+    label: Lab photo carousel
+    type: file
+    path: _data/lab_photos.yml
+    fields:
+      - name: photos
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            options:
+              path: assets/lab-photos
+              extensions:
+                - jpg
+                - jpeg
+                - png
+                - webp
+          - name: alt
+            label: Image description
+            type: string
+          - name: caption
+            label: Caption
+            type: string
