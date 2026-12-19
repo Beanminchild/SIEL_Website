@@ -724,21 +724,7 @@ permalink: /team/
     </symbol>
   </svg>
 
-  <header class="siel-header">
-    <div class="siel-container siel-header-inner">
-      <a class="siel-brand" href="/">SIEL · UVA</a>
-      <button class="siel-nav-toggle" type="button" aria-expanded="false" aria-controls="siel-navigation">Menu</button>
-      <nav aria-label="Main navigation">
-        <ul class="siel-nav-links" id="siel-navigation">
-          <li><a href="/research/">Research</a></li>
-          <li><a href="#team">Team</a></li>
-          <li><a href="/publications/">Publication</a></li>
-          <li><a href="/news/">News</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+ 
 
   <button class="siel-nav-toggle siel-nav-toggle--floating" type="button" aria-expanded="false" aria-controls="siel-navigation">Menu</button>
 
@@ -883,82 +869,61 @@ permalink: /team/
   <script>
     (() => {
       const root = document.currentScript.closest(".siel-team-page");
-      if (!root) return;    
-
-    const highlightProfileFromHash = () => {
-      root.querySelectorAll(".profile-highlight").forEach((card) => {
-        card.classList.remove("profile-highlight");
-      });
-    
-      const id = window.location.hash.slice(1);
-      const card = document.getElementById(id);
-    
-      if (!(card instanceof HTMLElement) ||
+      if (!root) return;
+  
+      const highlightProfileFromHash = () => {
+        root.querySelectorAll(".profile-highlight").forEach((card) => {
+          card.classList.remove("profile-highlight");
+        });
+  
+        const id = window.location.hash.slice(1);
+        const card = document.getElementById(id);
+  
+        if (
+          !(card instanceof HTMLElement) ||
           !root.contains(card) ||
-          !card.classList.contains("siel-profile-card")) {
-        return;
-      }
-    
-    const centerCard = () => {
-      const top =
-        window.scrollY +
-        card.getBoundingClientRect().top -
-        (window.innerHeight - card.offsetHeight) / 2;
-    
-      window.scrollTo({
-        top,
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "auto"
-          : "smooth",
-      });
-    };
-    
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(centerCard);
-    });
-      card.classList.add("profile-highlight");
-    };
-    
-    highlightProfileFromHash();
-    window.addEventListener("hashchange", highlightProfileFromHash);
-
-      const toggles = root.querySelectorAll(".siel-nav-toggle");
-      const navigation = root.querySelector(".siel-nav-links");
-
-      const setMenuOpen = (isOpen) => {
-        toggles.forEach((toggle) => {
-          toggle.setAttribute("aria-expanded", String(isOpen));
-          toggle.textContent = isOpen ? "Close" : "Menu";
-        });
-        navigation?.classList.toggle("is-open", isOpen);
-      };
-
-      toggles.forEach((toggle) => {
-        toggle.addEventListener("click", () => {
-          setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
-        });
-      });
-
-      navigation?.addEventListener("click", (event) => {
-        if (event.target instanceof Element && event.target.closest("a")) {
-          setMenuOpen(false);
+          !card.classList.contains("siel-profile-card")
+        ) {
+          return;
         }
-      });
-
+  
+        const centerCard = () => {
+          const top =
+            window.scrollY +
+            card.getBoundingClientRect().top -
+            (window.innerHeight - card.offsetHeight) / 2;
+  
+          window.scrollTo({
+            top,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "auto"
+              : "smooth",
+          });
+        };
+  
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(centerCard);
+        });
+        card.classList.add("profile-highlight");
+      };
+  
+      highlightProfileFromHash();
+      window.addEventListener("hashchange", highlightProfileFromHash);
+  
       const mobileViewport = window.matchMedia("(max-width: 767px)");
-
+  
       if (mobileViewport.matches && "IntersectionObserver" in window) {
         const profileObserver = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             entry.target.classList.toggle("in-view", entry.isIntersecting);
           });
         }, { threshold: 0.5 });
-
+  
         root.querySelectorAll(".siel-profile-card").forEach((card) => {
           profileObserver.observe(card);
         });
       }
-
+  
       const fallbackCopy = (text) => {
         const textarea = document.createElement("textarea");
         textarea.value = text;
@@ -966,7 +931,7 @@ permalink: /team/
         textarea.style.position = "fixed";
         textarea.style.opacity = "0";
         document.body.appendChild(textarea);
-
+  
         try {
           textarea.select();
           return document.execCommand("copy");
@@ -974,15 +939,15 @@ permalink: /team/
           textarea.remove();
         }
       };
-
+  
       root.querySelectorAll(".siel-profile-copy").forEach((button) => {
         button.addEventListener("click", async () => {
           const card = button.closest(".siel-profile-card");
           const status = card?.querySelector(".siel-profile-status");
           const email = card?.getAttribute("data-email");
-
+  
           if (!status || !email) return;
-
+  
           try {
             if (navigator.clipboard && window.isSecureContext) {
               try {
@@ -1001,21 +966,20 @@ permalink: /team/
           } catch {
             status.textContent = "Could not copy email";
           }
-
+  
           window.setTimeout(() => {
             status.textContent = "";
           }, 1800);
         });
       });
-
-
+  
       const galleryViewport = root.querySelector("[data-gallery-viewport]");
       const gallerySlides = Array.from(
         root.querySelectorAll(
           '.siel-lab-gallery__group:not([aria-hidden="true"]) .siel-lab-gallery__slide'
         )
       );
-      
+  
       if (
         !mobileViewport.matches &&
         !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
@@ -1024,7 +988,7 @@ permalink: /team/
       ) {
         let currentIndex = 0;
         let direction = 1;
-      
+  
         window.setInterval(() => {
           if (
             document.hidden ||
@@ -1033,22 +997,22 @@ permalink: /team/
           ) {
             return;
           }
-      
+  
           if (currentIndex === gallerySlides.length - 1) direction = -1;
           if (currentIndex === 0) direction = 1;
-      
+  
           currentIndex += direction;
-      
+  
           const slide = gallerySlides[currentIndex];
           const viewportRect = galleryViewport.getBoundingClientRect();
           const slideRect = slide.getBoundingClientRect();
-          
+  
           const left =
             galleryViewport.scrollLeft +
             slideRect.left -
             viewportRect.left -
             (galleryViewport.clientWidth - slideRect.width) / 2;
-          
+  
           galleryViewport.scrollTo({
             left,
             top: galleryViewport.scrollTop,
@@ -1057,8 +1021,5 @@ permalink: /team/
         }, 3300);
       }
     })();
-
-
-    
   </script>
 </section>
