@@ -19,11 +19,11 @@ content:
           - name: desktop
             label: Desktop image
             type: image
-            required: true
+            required: false
           - name: mobile
             label: Mobile image
             type: image
-            required: true
+            required: false
       - name: research
         label: Research header
         type: object
@@ -31,11 +31,11 @@ content:
           - name: desktop
             label: Desktop image
             type: image
-            required: true
+            required: false
           - name: mobile
             label: Mobile image
             type: image
-            required: true
+            required: false
       - name: team
         label: Team header
         type: object
@@ -43,11 +43,11 @@ content:
           - name: desktop
             label: Desktop image
             type: image
-            required: true
+            required: false
           - name: mobile
             label: Mobile image
             type: image
-            required: true
+            required: false
      
 
 
