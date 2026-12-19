@@ -451,13 +451,20 @@ permalink: /team/
     }
     
     .siel-lab-gallery__viewport {
-      overflow: hidden;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    .siel-lab-gallery__viewport::-webkit-scrollbar {
+      display: none;
     }
     
     .siel-lab-gallery__track {
       display: flex;
       width: max-content;
-      animation: siel-lab-gallery-scroll 48s linear infinite;
+      animation: none;
     }
     
     .siel-lab-gallery__group {
@@ -465,6 +472,15 @@ permalink: /team/
       flex: 0 0 auto;
       gap: 18px;
       padding-right: 18px;
+      padding-inline: calc((100vw - clamp(300px, 38vw, 460px)) / 2);
+    }
+
+    .siel-lab-gallery__group[aria-hidden="true"] {
+      display: none;
+    }
+    
+    .siel-lab-gallery__slide {
+      scroll-snap-align: center;
     }
     
     .siel-lab-gallery__slide {
@@ -494,11 +510,7 @@ permalink: /team/
       animation-play-state: paused;
     }
     
-    @keyframes siel-lab-gallery-scroll {
-      to {
-        transform: translateX(-50%);
-      }
-    }
+   
     
     @media (max-width: 720px) {
       .siel-lab-gallery {
@@ -831,7 +843,8 @@ permalink: /team/
         </div>
     
         <div class="siel-lab-gallery__controls">
-          <button type="button" data-gallery-prev aria-label="Previous photos">←</button>         
+          <button type="button" data-gallery-prev aria-label="Previous photos">←</button>
+         
           <button type="button" data-gallery-next aria-label="Next photos">→</button>
         </div>
     
@@ -842,8 +855,8 @@ permalink: /team/
           aria-label="Lab photos. Use the left and right arrow keys to browse."
         >
           <div class="siel-lab-gallery__track" data-gallery-track>
-              {% for group_index in (1..6) %}
-              <div class="siel-lab-gallery__group"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+            {% for group_index in (1..2) %}
+              <div class="siel-lab-gallery__group"{% if forloop.last %} aria-hidden="true"{% endif %}>
                 {% for photo in gallery_photos %}
                   <figure class="siel-lab-gallery__slide">
                     <img src="{{ photo.image | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy">
