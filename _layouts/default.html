@@ -65,7 +65,6 @@
     }
 
     .siel-nav-toggle {
-      box-sizing: border-box;
       display: none;
       min-height: 44px;
       padding: 8px 14px;
@@ -81,41 +80,9 @@
       display: none;
     }
 
-    .siel-mobile-actions {
-      display: none;
-    }
-
-    .siel-mobile-action {
-      box-sizing: border-box;
-      display: grid;
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      place-items: center;
-      padding: 0;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 50%;
-      color: #f4f7fa;
-      background: #151a1e;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-      font: inherit;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .siel-mobile-action svg {
-      width: 20px;
-      height: 20px;
-      fill: none;
-      stroke: currentColor;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-width: 2;
-    }
-
     .siel-header a:focus-visible,
     .siel-header button:focus-visible,
-    .siel-mobile-action:focus-visible {
+    .siel-nav-toggle--floating:focus-visible {
       outline: 3px solid #8edcf5;
       outline-offset: 4px;
     }
@@ -129,21 +96,13 @@
         display: inline-block;
       }
 
-      .siel-mobile-actions {
+      .siel-nav-toggle--floating {
         position: fixed;
         z-index: 30;
         bottom: calc(8px + env(safe-area-inset-bottom));
         left: 50%;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        transform: translateX(-50%);
-      }
-
-      .siel-nav-toggle--floating {
-        position: static;
         display: inline-block;
-        transform: none;
+        transform: translateX(-50%);
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
       }
 
@@ -211,77 +170,45 @@
     </div>
   </header>
 
-  <div class="siel-mobile-actions">
-    <a
-      class="siel-mobile-action"
-      href="{{ '/' | relative_url }}"
-      aria-label="Home"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="m3 10 9-7 9 7"></path>
-        <path d="M5 9v12h14V9M9 21v-7h6v7"></path>
-      </svg>
-    </a>
-
-    <button
-      class="siel-nav-toggle siel-nav-toggle--floating"
-      type="button"
-      data-nav-toggle
-      aria-expanded="false"
-      aria-controls="siel-navigation"
-    >Menu</button>
-
-    <button
-      class="siel-mobile-action"
-      type="button"
-      data-back-to-top
-      aria-label="Back to top"
-    >↑</button>
-  </div>
+  <button
+    class="siel-nav-toggle siel-nav-toggle--floating"
+    type="button"
+    data-nav-toggle
+    aria-expanded="false"
+    aria-controls="siel-navigation"
+  >Menu</button>
 
   {{ content }}
 
   <script>
-    (() => {
-      const navigation = document.getElementById("siel-navigation");
-      const toggles = document.querySelectorAll("[data-nav-toggle]");
-      const backToTopButton = document.querySelector("[data-back-to-top]");
+    const navigation = document.getElementById("siel-navigation");
+    const toggles = document.querySelectorAll("[data-nav-toggle]");
 
-      if (navigation && toggles.length) {
-        const setMenuOpen = (isOpen) => {
-          navigation.classList.toggle("is-open", isOpen);
-          toggles.forEach((toggle) => {
-            toggle.setAttribute("aria-expanded", String(isOpen));
-            toggle.textContent = isOpen ? "Close" : "Menu";
-          });
-        };
-
+    if (navigation && toggles.length) {
+      const setMenuOpen = (isOpen) => {
+        navigation.classList.toggle("is-open", isOpen);
         toggles.forEach((toggle) => {
-          toggle.addEventListener("click", () => {
-            setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
-          });
+          toggle.setAttribute("aria-expanded", String(isOpen));
+          toggle.textContent = isOpen ? "Close" : "Menu";
         });
+      };
 
-        navigation.addEventListener("click", (event) => {
-          if (event.target instanceof Element && event.target.closest("a")) {
-            setMenuOpen(false);
-          }
-        });
-
-        document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape") setMenuOpen(false);
-        });
-      }
-
-      backToTopButton?.addEventListener("click", () => {
-        window.scrollTo({
-          top: 0,
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "auto"
-            : "smooth",
+      toggles.forEach((toggle) => {
+        toggle.addEventListener("click", () => {
+          setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
         });
       });
-    })();
+
+      navigation.addEventListener("click", (event) => {
+        if (event.target instanceof Element && event.target.closest("a")) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") setMenuOpen(false);
+      });
+    }
   </script>
 </body>
 </html>
