@@ -27,27 +27,28 @@ permalink: /research/
   overflow-x: hidden;
 }
 
-
 .siel-research__hero-card {
   position: relative;
-  isolation: isolate;
+  z-index: 0;
   width: min(760px, 100%);
-  overflow: hidden;
   padding: 36px;
   border: 1px solid var(--research-border);
   border-radius: 18px;
   background: rgba(12, 17, 21, 0.56);
-  box-shadow: none;
-  color: #fff;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
-
-
 @media (max-width: 720px) {
- 
+  .siel-research__hero-card {
+    padding: 28px 20px;
+  }
 }
+
+
+
+
+
 
 .siel-research *,
 .siel-research *::before,
@@ -128,7 +129,7 @@ permalink: /research/
 }
 
 .siel-research__hero-card {
-  width: 100%;
+ 
   padding: 28px 20px;
 }
 
@@ -531,20 +532,7 @@ permalink: /research/
     padding: 48px 12px;
   }
 
-.siel-research__hero-card {
-    position: relative;
-    isolation: isolate;
-    width: min(760px, 100%);
-    overflow: hidden;
-    padding: 36px;
-    border: 1px solid var(--research-border);
-    border-radius: 18px;
-    background: rgba(12, 17, 21, 0.56);
-    box-shadow: none;
-    color: #fff;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
+
 
   .siel-research__mission {
     width: calc(100% - 24px);
