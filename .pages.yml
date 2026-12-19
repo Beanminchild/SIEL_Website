@@ -12,7 +12,7 @@ content:
     type: file
     path: Home_Abebayehu_Lab_Files/HomePage.html
     format: code
-    
+
   - name: news-content
     label: Lab news
     type: file
@@ -34,7 +34,7 @@ content:
             type: text
             required: true
             options:
-              maxlength: 180
+              maxlength: 256
 
 
   - name: research
