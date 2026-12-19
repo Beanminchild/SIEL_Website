@@ -1008,6 +1008,63 @@ permalink: /team/
           }, 1800);
         });
       });
+
+
+      const galleryViewport = root.querySelector("[data-gallery-viewport]");
+      const gallerySlides = Array.from(
+        root.querySelectorAll(
+          '.siel-lab-gallery__group:not([aria-hidden="true"]) .siel-lab-gallery__slide'
+        )
+      );
+      
+      if (
+        !mobileViewport.matches &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        galleryViewport &&
+        gallerySlides.length > 1
+      ) {
+        let direction = 1;
+      
+        window.setInterval(() => {
+          if (
+            document.hidden ||
+            galleryViewport.matches(":hover") ||
+            galleryViewport.contains(document.activeElement)
+          ) {
+            return;
+          }
+      
+          const viewportCenter =
+            galleryViewport.getBoundingClientRect().left +
+            galleryViewport.clientWidth / 2;
+      
+          const currentIndex = gallerySlides.reduce((closestIndex, slide, index) => {
+            const closestDistance = Math.abs(
+              gallerySlides[closestIndex].getBoundingClientRect().left +
+              gallerySlides[closestIndex].clientWidth / 2 -
+              viewportCenter
+            );
+            const distance = Math.abs(
+              slide.getBoundingClientRect().left +
+              slide.clientWidth / 2 -
+              viewportCenter
+            );
+            return distance < closestDistance ? index : closestIndex;
+          }, 0);
+      
+          if (currentIndex === gallerySlides.length - 1) direction = -1;
+          if (currentIndex === 0) direction = 1;
+      
+          gallerySlides[currentIndex + direction].scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+            inline: "center",
+          });
+        }, 5000);
+      }
     })();
+
+
+    
   </script>
 </section>
