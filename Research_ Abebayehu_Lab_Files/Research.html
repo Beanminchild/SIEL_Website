@@ -526,15 +526,19 @@ permalink: /research/
     padding: 48px 12px;
   }
 
-  .siel-research__hero::before {
-    animation: none;
-    background-position: center top;
-    background-size: cover;
-  }
-
-  .siel-research__hero-card {
-    width: 100%;
-    padding: 32px 22px;
+.siel-research__hero-card {
+    position: relative;
+    isolation: isolate;
+    width: min(760px, 100%);
+    overflow: hidden;
+    padding: 36px;
+    border: 1px solid var(--research-border);
+    border-radius: 18px;
+    background: rgba(12, 17, 21, 0.56);
+    box-shadow: none;
+    color: #fff;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 
   .siel-research__mission {
