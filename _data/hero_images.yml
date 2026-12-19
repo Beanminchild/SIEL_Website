@@ -1,0 +1,9 @@
+home:
+  desktop: /assets/lab-photos/home-desktop.jpg
+  mobile: /assets/lab-photos/home-mobile.jpg
+research:
+  desktop: /assets/lab-photos/research-desktop.jpg
+  mobile: /assets/lab-photos/research-mobile.jpg
+team:
+  desktop: /assets/lab-photos/team-desktop.jpg
+  mobile: /assets/lab-photos/team-mobile.jpg

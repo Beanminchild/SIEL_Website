@@ -7,6 +7,51 @@ media:
     - png
     - webp
 content:
+  - name: hero-images
+    label: Page header images
+    type: file
+    path: _data/hero_images.yml
+    fields:
+      - name: home
+        label: Home header
+        type: object
+        fields:
+          - name: desktop
+            label: Desktop image
+            type: image
+            required: true
+          - name: mobile
+            label: Mobile image
+            type: image
+            required: true
+      - name: research
+        label: Research header
+        type: object
+        fields:
+          - name: desktop
+            label: Desktop image
+            type: image
+            required: true
+          - name: mobile
+            label: Mobile image
+            type: image
+            required: true
+      - name: team
+        label: Team header
+        type: object
+        fields:
+          - name: desktop
+            label: Desktop image
+            type: image
+            required: true
+          - name: mobile
+            label: Mobile image
+            type: image
+            required: true
+     
+
+
+
   - name: home
     label: Home
     type: file

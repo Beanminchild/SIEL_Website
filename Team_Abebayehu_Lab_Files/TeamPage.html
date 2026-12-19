@@ -92,7 +92,7 @@ permalink: /team/
 
     .siel-team-hero::before {
       z-index: -2;
-      background-image: url("https://abebayehu-lab.uvacreate.virginia.edu/public-git-repo/Home_Abebayehu_Lab_Files/betterfittinghomepage.png");
+           background-image: var(--team-hero-desktop);
       background-position: center 40%;
       background-size: cover;
     }
@@ -529,6 +529,10 @@ permalink: /team/
     }
 
     @media (max-width: 720px) {
+
+      .siel-team-hero::before {
+        background-image: var(--team-hero-mobile);
+      }
     
       .siel-team-hero {
         min-height: 260px;
@@ -636,7 +640,9 @@ permalink: /team/
 
 
   <main id="siel-home">
-    <section class="siel-team-hero">
+        <section class="siel-team-hero"
+      style="--team-hero-desktop: url('{{ site.data.hero_images.team.desktop | relative_url }}');
+             --team-hero-mobile: url('{{ site.data.hero_images.team.mobile | relative_url }}');">
       <div class="siel-hero-content">
         <p class="siel-eyebrow">Stromal Immuno-Engineering Laboratory · UVA</p>
         <h1>Meet Our Team</h1>

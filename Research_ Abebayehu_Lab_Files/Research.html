@@ -512,7 +512,15 @@ permalink: /research/
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
+
+
+  .siel-research__hero::before {
+    animation: none;
+    background-image: var(--research-hero-mobile-image);
+    background-position: center top;
+    background-size: cover;
+  }
   .siel-research__hero {
     min-height: 400px;
     padding: 48px 12px;
@@ -607,7 +615,9 @@ permalink: /research/
 
   <!-- Keep your existing Research hero and page content here. -->
 
-  <header class="siel-research__hero">
+    <header class="siel-research__hero"
+    style="--research-hero-image: url('{{ site.data.hero_images.research.desktop | relative_url }}');
+           --research-hero-mobile-image: url('{{ site.data.hero_images.research.mobile | relative_url }}');">
     <div class="siel-research__hero-card">
       <p class="siel-research__eyebrow">Stromal Immuno-Engineering Laboratory @ UVA</p>
       <h1>Explore Our Research</h1>

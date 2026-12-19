@@ -90,7 +90,7 @@ permalink: /
 
     .siel-hero::before {
       z-index: -2;
-      background-image: url("https://abebayehu-lab.uvacreate.virginia.edu/public-git-repo/Home_Abebayehu_Lab_Files/betterfittinghomepage.png");
+      background-image: var(--home-hero-desktop);
       background-position: center 40%;
       background-size: 100% auto;
       animation: siel-hero-pan 20s ease-in-out infinite alternate;
@@ -1008,7 +1008,7 @@ permalink: /
       }
 
       .siel-hero::before {
-        background-image: url("https://abebayehu-lab.uvacreate.virginia.edu/public-git-repo/Home_Abebayehu_Lab_Files/upsidedown_pi_image_for-mobile.png");
+      background-image: var(--home-hero-mobile);
         background-position: center;
         background-size: cover;
         animation: none;
@@ -1066,7 +1066,9 @@ permalink: /
   
 
   <main id="siel-home">
-    <section class="siel-hero">
+    <section class="siel-hero"
+      style="--home-hero-desktop: url('{{ site.data.hero_images.home.desktop | relative_url }}');
+             --home-hero-mobile: url('{{ site.data.hero_images.home.mobile | relative_url }}');">
       <div class="siel-hero-content">
         <p class="siel-eyebrow">Stromal Immuno-Engineering Laboratory · UVA</p>
         <h1>Welcome to SIEL</h1>
