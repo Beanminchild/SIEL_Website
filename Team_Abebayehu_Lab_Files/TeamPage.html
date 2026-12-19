@@ -529,59 +529,7 @@ permalink: /team/
     }
 
     @media (max-width: 720px) {
-      .siel-header-inner {
-        min-height: 60px;
-      }
-
-      .siel-nav-toggle {
-        display: inline-block;
-      }
-
-      .siel-nav-toggle--floating {
-        position: fixed;
-        z-index: 30;
-        bottom: calc(8px + env(safe-area-inset-bottom));
-        left: 50%;
-        display: inline-block;
-        transform: translateX(-50%);
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-        opacity: 0.96;
-        backdrop-filter: blur(10px);
-      }
-
-      .siel-nav-links {
-        position: fixed;
-        z-index: 29;
-        right: 16px;
-        bottom: calc(76px + env(safe-area-inset-bottom));
-        left: 16px;
-        display: none;
-        max-height: 60vh;
-        overflow-y: auto;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        width: min(320px, calc(100vw - 32px));
-        margin-inline: auto;
-        padding: 8px 16px;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        background: #151a1e;
-      }
-
-      .siel-nav-links.is-open {
-        display: flex;
-      }
-
-      .siel-nav-links li + li {
-        border-top: 1px solid var(--border);
-      }
-
-      .siel-nav-links a {
-        display: block;
-        padding: 11px 0;
-      }
-
+    
       .siel-team-hero {
         min-height: 260px;
         padding-block: 40px;
