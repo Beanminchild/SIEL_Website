@@ -5,3 +5,8 @@ updates:
     text: ...
   - heading: Hello World
     text: Testing my new science tweet feature!
+  - heading: Testing more text
+    text: >-
+      We will be going to conferences from march 30th 2026 to april 19th 2027.
+      We will be in Bamf canada and Sydney   Australia . Please reach out to
+      dan@vigrina.edu for more details.
