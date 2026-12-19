@@ -1023,6 +1023,7 @@ permalink: /team/
         galleryViewport &&
         gallerySlides.length > 1
       ) {
+        let currentIndex = 0;
         let direction = 1;
       
         window.setInterval(() => {
@@ -1034,28 +1035,12 @@ permalink: /team/
             return;
           }
       
-          const viewportCenter =
-            galleryViewport.getBoundingClientRect().left +
-            galleryViewport.clientWidth / 2;
-      
-          const currentIndex = gallerySlides.reduce((closestIndex, slide, index) => {
-            const closestDistance = Math.abs(
-              gallerySlides[closestIndex].getBoundingClientRect().left +
-              gallerySlides[closestIndex].clientWidth / 2 -
-              viewportCenter
-            );
-            const distance = Math.abs(
-              slide.getBoundingClientRect().left +
-              slide.clientWidth / 2 -
-              viewportCenter
-            );
-            return distance < closestDistance ? index : closestIndex;
-          }, 0);
-      
           if (currentIndex === gallerySlides.length - 1) direction = -1;
           if (currentIndex === 0) direction = 1;
       
-          gallerySlides[currentIndex + direction].scrollIntoView({
+          currentIndex += direction;
+      
+          gallerySlides[currentIndex].scrollIntoView({
             behavior: "smooth",
             block: "nearest",
             inline: "center",
