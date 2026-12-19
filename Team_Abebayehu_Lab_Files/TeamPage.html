@@ -842,16 +842,18 @@ permalink: /team/
           aria-label="Lab photos. Use the left and right arrow keys to browse."
         >
           <div class="siel-lab-gallery__track" data-gallery-track>
-            <div class="siel-lab-gallery__group">
-              {% for photo in gallery_photos %}
-                <figure class="siel-lab-gallery__slide">
-                  <img src="{{ photo.image | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy">
-                  {% if photo.caption %}
-                    <figcaption>{{ photo.caption | escape }}</figcaption>
-                  {% endif %}
-                </figure>
-              {% endfor %}
-            </div>
+              {% for group_index in (1..6) %}
+              <div class="siel-lab-gallery__group"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+                {% for photo in gallery_photos %}
+                  <figure class="siel-lab-gallery__slide">
+                    <img src="{{ photo.image | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy">
+                    {% if photo.caption %}
+                      <figcaption>{{ photo.caption | escape }}</figcaption>
+                    {% endif %}
+                  </figure>
+                {% endfor %}
+              </div>
+            {% endfor %}
           </div>
           </div>
           </section>
