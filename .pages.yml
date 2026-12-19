@@ -58,28 +58,7 @@ content:
     path: Home_Abebayehu_Lab_Files/HomePage.html
     format: code
 
-  - name: news-content
-    label: Lab news
-    type: file
-    path: _data/news.yml
-    fields:
-      - name: updates
-        label: News updates (reorder to choose which six display)
-        type: object
-        list: true
-        fields:
-          - name: heading
-            label: Card heading
-            type: string
-            required: true
-            options:
-              maxlength: 50
-          - name: text
-            label: Update
-            type: text
-            required: true
-            options:
-              maxlength: 256
+ 
 
 
   - name: research
@@ -198,3 +177,25 @@ content:
           - name: caption
             label: Caption
             type: string
+  - name: news-content
+    label: Lab news
+    type: file
+    path: _data/news.yml
+    fields:
+      - name: updates
+        label: News updates (reorder to choose which six display)
+        type: object
+        list: true
+        fields:
+          - name: heading
+            label: Card heading
+            type: string
+            required: true
+            options:
+              maxlength: 50
+          - name: text
+            label: Update
+            type: text
+            required: true
+            options:
+              maxlength: 256
