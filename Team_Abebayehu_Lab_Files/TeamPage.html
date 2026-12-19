@@ -842,7 +842,10 @@ permalink: /team/
           <p>A look at our people, research, and community.</p>
         </div>
     
-        <div class="siel-lab-gallery__controls">         
+        <div class="siel-lab-gallery__controls">
+          <button type="button" data-gallery-prev aria-label="Previous photos">←</button>
+         
+          <button type="button" data-gallery-next aria-label="Next photos">→</button>
         </div>
     
         <div
@@ -1037,10 +1040,20 @@ permalink: /team/
       
           currentIndex += direction;
       
-          gallerySlides[currentIndex].scrollIntoView({
+          const slide = gallerySlides[currentIndex];
+          const viewportRect = galleryViewport.getBoundingClientRect();
+          const slideRect = slide.getBoundingClientRect();
+          
+          const left =
+            galleryViewport.scrollLeft +
+            slideRect.left -
+            viewportRect.left -
+            (galleryViewport.clientWidth - slideRect.width) / 2;
+          
+          galleryViewport.scrollTo({
+            left,
+            top: galleryViewport.scrollTop,
             behavior: "smooth",
-            block: "nearest",
-            inline: "center",
           });
         }, 3300);
       }
