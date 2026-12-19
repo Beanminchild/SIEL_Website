@@ -10,33 +10,24 @@ members:
   - name: Danielle Klunk
     role: Ph.D. Candidate
     email: member04@virginia.edu
-    photo: /Team_Abebayehu_Lab_Files/DanielleKlunk_pfp.JPG
-    profile_id: danielle-profile
-    initials: DK
-    research_url: /research/#danielle-research
-  - name: Haley Sussman
+    photo: /Team_Abebayehu_Lab_Files/DanielleKlunk_pfp.JPG   
+    initials: DK    
+  - name: Hayley Sussman
     role: Ph.D. Candidate
     email: member05@virginia.edu
-    photo: /Team_Abebayehu_Lab_Files/HaleySussman_pfp.jpg
-    profile_id: haley-profile
-    initials: HS
-    research_url: /research/#haley-research
+    photo: /Team_Abebayehu_Lab_Files/HaleySussman_pfp.jpg    
+    initials: HS   
   - name: Matthew Kibet
     role: Ph.D. Candidate
-    email: member03@virginia.edu
-    profile_id: matthew-profile
-    initials: MK
-    research_url: /research/#matthew-research
+    email: member03@virginia.edu    
+    initials: MK    
   - name: Jeremy Ortmann
     role: Ph.D. Student
-    email: member06@virginia.edu
-    profile_id: jeremy-profile
-    initials: JO
-    research_url: /research/#jeremy-research
+    email: member06@virginia.edu    
+    initials: JO    
   - name: Gabriela Ros
     role: Ph.D. Student
     email: member07@virginia.edu
-    photo: /Team_Abebayehu_Lab_Files/GabrielaRos_pfp.jpg
-    profile_id: gabriela-profile
+    photo: /Team_Abebayehu_Lab_Files/GabrielaRos_pfp.jpg    
     initials: GR
-    research_url: /research/#gabriela-research
+    

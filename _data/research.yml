@@ -1,6 +1,5 @@
-cases:
-  - research_id: danielle-research
-    case_number: "Case 01"
+cases:  
+  - case_number: "Case 01"
     author: Danielle Klunk
     title: Endometriosis
     image: https://abebayehu-lab.uvacreate.virginia.edu/public-git-repo/Research_%20Abebayehu_Lab_Files/dandiagram.png
@@ -23,11 +22,10 @@ cases:
       lesions. We are investigating how fibroblasts in endometriosis lesions interact with
       immune cells, contributing to dysregulated immunity. Understanding these mechanisms
       could reveal new pathways for improving diagnosis and treatment.
-    profile_url: /team/#danielle-profile
     link_text: View Researcher Profile →
 
-  - research_id: haley-research
-    case_number: "Case 02"
+  
+  - case_number: "Case 02"
     author: Hayley Sussman
     title: Idiopathic Pulmonary Fibrosis
     image: https://abebayehu-lab.uvacreate.virginia.edu/public-git-repo/Research_%20Abebayehu_Lab_Files/hayleydiagram.png
@@ -47,11 +45,10 @@ cases:
       To decipher the mysteries surrounding IPF, we are identifying upregulated inflammatory
       pathways in active sites of fibrosis to determine the best therapeutic targets. Our lab
       is accomplishing this objective using integrated in-vivo and multi-omic approaches.
-    profile_url: /team/#haley-profile
     link_text: View Researcher Profile →
 
-  - research_id: matthew-research
-    case_number: "Case 03"
+  
+  - case_number: "Case 03"
     author: Matthew Kibet
     title: Biomaterial-Mediated Fibrosis
     paragraph_one: >-
@@ -71,11 +68,10 @@ cases:
       why these proteins are lost and how restoring them may reduce fibrosis. Using
       hydrogel-based delivery systems, we aim to restore these proteins and investigate their
       effects on fibroblast–immune cell interactions and fibrotic responses.
-    profile_url: /team/#matthew-profile
     link_text: View Researcher Profile →
 
-  - research_id: jeremy-research
-    case_number: "Case 04"
+  
+  - case_number: "Case 04"
     author: Jeremy Ortmann
     title: Pelvic Organ Prolapse
     paragraph_one: >-
@@ -84,11 +80,10 @@ cases:
     paragraph_two: >-
       Our research focuses on understanding the biomechanical and structural changes in
       pelvic floor tissues.
-    profile_url: /team/#jeremy-profile
+    
     link_text: View Full Research →
 
-  - research_id: gabriela-research
-    case_number: "Case 05"
+  - case_number: "Case 05"
     author: Gabriela Ros
     title: Coming Soon
     paragraph_one: >-
@@ -96,6 +91,5 @@ cases:
       their normal position.
     paragraph_two: >-
       Our research focuses on understanding the biomechanical and structural changes in
-      pelvic floor tissues.
-    profile_url: /team/#gabriela-profile
+      pelvic floor tissues.    
     link_text: View Full Research →

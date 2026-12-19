@@ -802,7 +802,7 @@ permalink: /research/
 
            <div class="siel-research__grid">
         {% for case in site.data.research.cases %}
-          <article class="siel-research__card" id="{{ case.research_id | escape }}">
+          <article class="siel-research__card" id="{{ case.author | slugify }}-research">
             <div class="siel-research__card-heading">
               {% if case.case_number %}
                 <span class="siel-research__case">{{ case.case_number | escape }}</span>
@@ -839,8 +839,9 @@ permalink: /research/
                   <p>{{ case.paragraph_two | escape }}</p>
                 {% endif %}
       
-                {% if case.profile_url %}
-                  <a class="siel-research__link" href="{{ case.profile_url | relative_url }}">
+                {% assign team_member = site.data.team.members | where: "name", case.author | first %}
+                {% if team_member %}
+                  <a class="siel-research__link" href="{{ '/team/' | relative_url }}#{{ case.author | slugify }}-profile">
                     {{ case.link_text | default: "View Researcher Profile →" | escape }}
                   </a>
                 {% endif %}

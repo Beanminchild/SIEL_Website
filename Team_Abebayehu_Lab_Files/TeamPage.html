@@ -603,7 +603,7 @@ permalink: /team/
     <!-- Loop for each member -->
         <div class="siel-team-grid">
                    {% for member in site.data.team.members %}
-          <article class="siel-profile-card" data-email="{{ member.email | escape }}"{% if member.profile_id %} id="{{ member.profile_id | escape }}"{% endif %}>
+          <article class="siel-profile-card" data-email="{{ member.email | escape }}" id="{{ member.name | slugify }}-profile">
             <div class="siel-profile-photo">
               {% if member.photo %}
                 <img src="{{ member.photo | relative_url }}" alt="{{ member.name | escape }}" loading="lazy">
@@ -649,8 +649,9 @@ permalink: /team/
               </div>
           
               <div class="siel-profile-actions">
-                {% if member.research_url %}
-                  <a class="siel-profile-contact" href="{{ member.research_url | relative_url }}">View Research</a>
+                {% assign research_case = site.data.research.cases | where: "author", member.name | first %}
+                {% if research_case %}
+                  <a class="siel-profile-contact" href="{{ '/research/' | relative_url }}#{{ member.name | slugify }}-research">View Research</a>
                 {% else %}
                   <a class="siel-profile-contact" href="mailto:{{ member.email | escape }}">Contact Us</a>
                 {% endif %}

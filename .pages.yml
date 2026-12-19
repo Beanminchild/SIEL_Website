@@ -20,18 +20,14 @@ content:
         label: Research areas
         type: object
         list: true
-        fields:
-          - name: research_id
-            label: Research ID
-            type: string
-            required: true
-            description: "Example: danielle-research"
+        fields:         
           - name: case_number
             label: Case number
             type: string
           - name: author
             label: Researcher name
             type: string
+            required: true
           - name: title
             label: Research title
             type: string
@@ -50,10 +46,7 @@ content:
             type: string
           - name: paragraph_two
             label: Second paragraph
-            type: string
-          - name: profile_url
-            label: Researcher profile URL
-            type: string
+            type: string          
           - name: link_text
             label: Profile link text
             type: string
@@ -86,17 +79,10 @@ content:
             type: string
           - name: photo
             label: Photo path
-            type: string
-          - name: profile_id
-            label: Profile link ID
-            type: string
-            description: Keep existing IDs unchanged; other pages may link to them.
+            type: string         
           - name: initials
             label: Initials if no photo
-            type: string
-          - name: research_url
-            label: Research page link
-            type: string
+            type: string         
           - name: socials
             label: Social and academic links
             type: object
