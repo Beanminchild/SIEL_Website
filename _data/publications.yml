@@ -1,7 +1,7 @@
 items:
-  - badge: "Matrix Biology Plus · 2025"
-    title: "Crosstalk Between T Cells and Fibroblasts in Biomaterial-Mediated Fibrosis"
-    authors: "Kibet, Mathew & Daniel Abebayehu · Article 100172"
+  - badge: Matrix Biology Plus · 2025
+    title: Crosstalk Between T Cells and Fibroblasts in Biomaterial-Mediated Fibrosis
+    authors: Kibet, Mathew & Daniel Abebayehu · Article 100172
     takeaway: >-
       T cells and fibroblasts engage in bidirectional signaling that shapes
       biomaterial-driven fibrotic encapsulation. Targeting their crosstalk may
@@ -11,22 +11,32 @@ items:
       scaffolds. T cell–fibroblast interactions are an important,
       underappreciated part of this process.
     components:
-      - lead: "T cell subsets"
-        text: "CD4+, CD8+, regulatory, and tissue-resident types can differentially affect fibroblast activity."
-      - lead: "Fibroblast populations"
-        text: "Activated myofibroblasts and matrix-producing subsets respond to immune cues."
-      - lead: "Signals"
-        text: "Cytokines, cell contact, and matrix remodeling create feedback loops."
+      - lead: T cell subsets
+        text: >-
+          CD4+, CD8+, regulatory, and tissue-resident types can differentially
+          affect fibroblast activity.
+      - lead: Fibroblast populations
+        text: >-
+          Activated myofibroblasts and matrix-producing subsets respond to
+          immune cues.
+      - lead: Signals
+        text: Cytokines, cell contact, and matrix remodeling create feedback loops.
     mechanisms:
-      - text: "T cell cytokine signaling can modulate fibroblast activation."
-      - text: "Fibroblasts can recruit and shape T cell responses."
-      - text: "Extracellular matrix stiffness and composition affect immune cell behavior."
+      - text: T cell cytokine signaling can modulate fibroblast activation.
+      - text: Fibroblasts can recruit and shape T cell responses.
+      - text: >-
+          Extracellular matrix stiffness and composition affect immune cell
+          behavior.
     models:
-      tagline: "Emerging tools to probe crosstalk"
+      tagline: Emerging tools to probe crosstalk
       items:
-        - text: "Co-culture systems and organoids"
-        - text: "Single-cell sequencing and spatial transcriptomics"
-        - text: "Tunable biomaterials"
-    footer_note: "Publisher’s version · Last updated August 22, 2025"
-    link_text: "View publications"
-    link_url: "https://uva.theopenscholar.com/abebayehu-lab/publications"
+        - text: Co-culture systems and organoids
+        - text: Single-cell sequencing and spatial transcriptomics
+        - text: Tunable biomaterials
+    footer_note: Publisher’s version · Last updated August 22, 2025
+    link_text: View publications
+    link_url: https://uva.theopenscholar.com/abebayehu-lab/publications
+  - badge: Dev Journal
+    title: Website Migration, Again and again how to perserver
+    authors: Zach E.
+    takeaway: "Hello world "
