@@ -1,8 +1,4 @@
 items:
-  - badge: Dev Journal
-    title: Website Migration, Again and again how to perserver
-    authors: Zach E.
-    takeaway: "Hello world "
   - badge: Matrix Biology Plus · 2025
     title: Crosstalk Between T Cells and Fibroblasts in Biomaterial-Mediated Fibrosis
     authors: Kibet, Mathew & Daniel Abebayehu · Article 100172
@@ -40,3 +36,7 @@ items:
     footer_note: Publisher’s version · Last updated August 22, 2025
     link_text: View publications
     link_url: https://uva.theopenscholar.com/abebayehu-lab/publications
+  - badge: Dev Journal
+    title: Website Migration, Again and again how to perserver
+    authors: Zach E.
+    takeaway: "Hello world "
