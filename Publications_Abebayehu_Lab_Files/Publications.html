@@ -633,6 +633,22 @@ permalink: /publications/
   margin-inline: auto;
 }
 
+@media (max-width: 840px) {
+  .siel-research .rubber-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .siel-research .rubber-card {
+    padding: 16px;
+  }
+
+  .siel-research .rubber-header {
+    flex-direction: column;
+  }
+}
+
 @media (max-width: 820px) {
   .siel-research__grid {
     grid-template-columns: 1fr;
