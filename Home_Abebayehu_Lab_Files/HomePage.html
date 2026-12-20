@@ -1123,111 +1123,93 @@ permalink: /
       </div>
     </section>
 
+    {% assign featured_publication = site.data.publications.items.first %}
+    
     <section class="siel-section" id="publication">
       <div class="siel-container">
-        <div class="siel-section-heading">
-          <h2>Most Recent Publication</h2>
-          <p>
-            A review of immune-stromal interactions in biomaterial-mediated
-            fibrosis.
-          </p>
-        </div>
-
-        <article class="rubber-card" aria-labelledby="paper-title">
-          <header class="rubber-header">
-            <span class="rubber-badge">Matrix Biology Plus · 2025</span>
-            <div class="rubber-title-block">
-              <h3 class="rubber-title" id="paper-title">
-                Crosstalk Between T Cells and Fibroblasts in Biomaterial-Mediated
-                Fibrosis
-              </h3>
-              <p class="rubber-meta">
-                Kibet, Mathew &amp; Daniel Abebayehu · Article 100172
-              </p>
-            </div>
-          </header>
-
-          <div class="rubber-grid">
-            <div class="rubber-section">
-              <h4>Key takeaway</h4>
-              <p>
-                T cells and fibroblasts engage in bidirectional signaling that
-                shapes biomaterial-driven fibrotic encapsulation. Targeting
-                their crosstalk may help reduce fibrosis and improve implant
-                performance.
-              </p>
-
-              <h4>Why it matters</h4>
-              <p>
-                Fibrotic encapsulation can isolate implants such as stents,
-                sensors, and scaffolds. T cell–fibroblast interactions are an
-                important, underappreciated part of this process.
-              </p>
-
-              <h4>Main components</h4>
-              <ul class="rubber-list">
-                <li>
-                  <span class="rubber-dot"></span>
-                  <span><strong>T cell subsets:</strong> CD4+, CD8+, regulatory, and tissue-resident types can differentially affect fibroblast activity.</span>
-                </li>
-                <li>
-                  <span class="rubber-dot"></span>
-                  <span><strong>Fibroblast populations:</strong> activated myofibroblasts and matrix-producing subsets respond to immune cues.</span>
-                </li>
-                <li>
-                  <span class="rubber-dot"></span>
-                  <span><strong>Signals:</strong> cytokines, cell contact, and matrix remodeling create feedback loops.</span>
-                </li>
-              </ul>
-            </div>
-
-            <aside class="rubber-rail">
-              <div class="rubber-section">
-                <h4>Mechanisms highlighted</h4>
-                <ul class="rubber-list">
-                  <li>
-                    <span class="rubber-dot"></span>
-                    <span>T cell cytokine signaling can modulate fibroblast activation.</span>
-                  </li>
-                  <li>
-                    <span class="rubber-dot"></span>
-                    <span>Fibroblasts can recruit and shape T cell responses.</span>
-                  </li>
-                  <li>
-                    <span class="rubber-dot"></span>
-                    <span>Extracellular matrix stiffness and composition affect immune cell behavior.</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div class="rubber-section">
-                <h4>Models &amp; technologies</h4>
-                <p class="rubber-tagline">Emerging tools to probe crosstalk</p>
-                <ul class="rubber-list">
-                  <li>
-                    <span class="rubber-dot"></span>
-                    <span>Co-culture systems and organoids</span>
-                  </li>
-                  <li>
-                    <span class="rubber-dot"></span>
-                    <span>Single-cell sequencing and spatial transcriptomics</span>
-                  </li>
-                  <li>
-                    <span class="rubber-dot"></span>
-                    <span>Tunable biomaterials</span>
-                  </li>
-                </ul>
-              </div>
-            </aside>
+        {% if featured_publication %}
+          <div class="siel-section-heading">
+            <h2>Most Recent Publication</h2>
+            <p>Latest publication from the lab.</p>
           </div>
-
-          <footer class="rubber-footer">
-            <span>Publisher’s version · Last updated August 22, 2025</span>
-            <a href="https://uva.theopenscholar.com/abebayehu-lab/publications">
-              View publications
-            </a>
-          </footer>
-        </article>
+    
+          <article class="rubber-card" aria-labelledby="home-publication-title">
+            <header class="rubber-header">
+              <span class="rubber-badge">
+                {{ featured_publication.badge | escape }}
+              </span>
+              <div class="rubber-title-block">
+                <h3 class="rubber-title" id="home-publication-title">
+                  {{ featured_publication.title | escape }}
+                </h3>
+                <p class="rubber-meta">
+                  {{ featured_publication.authors | escape }}
+                </p>
+              </div>
+            </header>
+    
+            <div class="rubber-grid">
+              <div class="rubber-section">
+                <h4>Key takeaway</h4>
+                <p>{{ featured_publication.takeaway | escape }}</p>
+    
+                <h4>Why it matters</h4>
+                <p>{{ featured_publication.why_it_matters | escape }}</p>
+    
+                <h4>Main components</h4>
+                <ul class="rubber-list">
+                  {% for component in featured_publication.components %}
+                    <li>
+                      <span class="rubber-dot"></span>
+                      <span>
+                        <strong>{{ component.lead | escape }}:</strong>
+                        {{ component.text | escape }}
+                      </span>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+    
+              <aside class="rubber-rail">
+                <div class="rubber-section">
+                  <h4>Mechanisms highlighted</h4>
+                  <ul class="rubber-list">
+                    {% for mechanism in featured_publication.mechanisms %}
+                      <li>
+                        <span class="rubber-dot"></span>
+                        <span>{{ mechanism.text | escape }}</span>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </div>
+    
+                <div class="rubber-section">
+                  <h4>Models &amp; technologies</h4>
+                  <p class="rubber-tagline">
+                    {{ featured_publication.models.tagline | escape }}
+                  </p>
+                  <ul class="rubber-list">
+                    {% for model in featured_publication.models.items %}
+                      <li>
+                        <span class="rubber-dot"></span>
+                        <span>{{ model.text | escape }}</span>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              </aside>
+            </div>
+    
+            <footer class="rubber-footer">
+              <span>{{ featured_publication.footer_note | escape }}</span>
+              <a href="{{ featured_publication.link_url | escape }}">
+                {{ featured_publication.link_text | escape }}
+              </a>
+            </footer>
+          </article>
+        {% else %}
+          <p>No publications are currently listed.</p>
+        {% endif %}
       </div>
     </section>
 
