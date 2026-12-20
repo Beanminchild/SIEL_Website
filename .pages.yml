@@ -48,6 +48,18 @@ content:
             label: Mobile image
             type: image
             required: false
+      - name: publications
+        label: Publications header
+        type: object
+        fields:
+          - name: desktop
+            label: Desktop image
+            type: image
+            required: false
+          - name: mobile
+            label: Mobile image
+            type: image
+            required: false
      
 
 
@@ -199,3 +211,77 @@ content:
             required: true
             options:
               maxlength: 256
+
+  
+
+
+  - name: publications-content
+    label: Publications
+    type: file
+    path: _data/publications.yml
+    fields:
+      - name: items
+        label: Publication cards
+        type: object
+        list: true
+        fields:
+          - name: badge
+            label: Journal and year
+            type: string
+            required: true
+          - name: title
+            label: Publication title
+            type: string
+            required: true
+          - name: authors
+            label: Authors and article number
+            type: string
+          - name: takeaway
+            label: Key takeaway
+            type: text
+          - name: why_it_matters
+            label: Why it matters
+            type: text
+          - name: components
+            label: Main components
+            type: object
+            list: true
+            fields:
+              - name: lead
+                label: Component label
+                type: string
+              - name: text
+                label: Component description
+                type: text
+          - name: mechanisms
+            label: Mechanisms highlighted
+            type: object
+            list: true
+            fields:
+              - name: text
+                label: Mechanism
+                type: text
+          - name: models
+            label: Models and technologies
+            type: object
+            fields:
+              - name: tagline
+                label: Tagline
+                type: string
+              - name: items
+                label: Models and technologies list
+                type: object
+                list: true
+                fields:
+                  - name: text
+                    label: Item
+                    type: string
+          - name: footer_note
+            label: Footer note
+            type: string
+          - name: link_text
+            label: Link text
+            type: string
+          - name: link_url
+            label: Link URL
+            type: string
