@@ -1,3 +1,6 @@
+Here’s the full updated `default.html`. The button section and shared copyright footer now use the same solid blue (`#232d5b`); the footer also has an explicit sans-serif font and blue link color. Your existing page-level footer copies remain untouched for comparison, so they’ll appear alongside the shared footer until you remove them.
+
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -92,7 +95,8 @@
     .siel-header a:focus-visible,
     .siel-header button:focus-visible,
     .siel-back-to-top:focus-visible,
-    .siel-page-link:focus-visible {
+    .siel-page-link:focus-visible,
+    .siel-site-footer a:focus-visible {
       outline: 3px solid #8edcf5;
       outline-offset: 4px;
     }
@@ -100,7 +104,7 @@
     .siel-page-links {
       padding: 38px 0;
       border-top: 1px solid rgba(255, 255, 255, 0.15);
-      background: rgba(10, 14, 17, 0.42);
+      background: #232d5b;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
@@ -174,7 +178,7 @@
       left: -2px;
       bottom: -2px;
       border-top: 15px solid transparent;
-      border-left: 15px solid #3a4551;
+      border-left: 15px solid #232d5b;
       transition: border-left-width 0.35s ease;
     }
 
@@ -272,8 +276,14 @@
       padding-block: 22px;
       border-top: 1px solid rgba(255, 255, 255, 0.15);
       color: #c5d0d8;
+      background: #232d5b;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       font-size: 0.9rem;
       text-align: center;
+    }
+
+    .siel-site-footer a {
+      color: #8edcf5;
     }
 
     .siel-back-to-top {
@@ -530,7 +540,8 @@
 
   <footer class="siel-site-footer">
     <div class="siel-container">
-      Stromal Immuno-Engineering Laboratory · University of Virginia · Website Developed by <a href="https://dly.to/l2E5aopKgJT" target="_blank" rel="noopener noreferrer">Zach End</a>
+      Stromal Immuno-Engineering Laboratory · University of Virginia · Website Developed by
+      <a href="https://dly.to/l2E5aopKgJT" target="_blank" rel="noopener noreferrer">Zach End</a>
     </div>
   </footer>
 
@@ -651,3 +662,4 @@
   </script>
 </body>
 </html>
+```
