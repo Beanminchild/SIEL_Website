@@ -264,10 +264,10 @@
       transform: translateY(-1px) scale(0.97);
     }
 
-    .siel-page-links.is-in-view .siel-page-link {
+    .siel-page-link.is-in-view {
       animation: siel-button-blink 1150ms ease;
     }
-
+    
     @keyframes siel-button-blink {
       0%,
       100% {
@@ -275,14 +275,14 @@
         transform: translateY(0) scale(1);
         box-shadow: none;
       }
-
+    
       25%,
       65% {
         filter: brightness(1.55);
         transform: translateY(-4px) scale(1.03);
         box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.65);
       }
-
+    
       45%,
       85% {
         filter: brightness(0.9);
@@ -290,7 +290,6 @@
         box-shadow: none;
       }
     }
-
     .siel-page-link--home {
       --accent: #8edcf5;
       --accent-rgb: 142, 220, 245;
