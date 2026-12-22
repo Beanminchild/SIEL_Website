@@ -264,21 +264,16 @@
       transform: translateY(-1px) scale(0.97);
     }
 
-    .siel-page-link.is-in-view {
-      animation: siel-button-reveal 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+     @media (max-width: 767px) {
+    .siel-page-link {
+      transition: transform 120ms ease, box-shadow 120ms ease;
     }
-    
-    @keyframes siel-button-reveal {
-      from {
-        opacity: 0.7;
-        transform: translateY(8px);
-      }
-    
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+  
+    .siel-page-link:active {
+      transform: scale(0.97);
+      box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.55);
     }
+  }
     .siel-page-link--home {
       --accent: #8edcf5;
       --accent-rgb: 142, 220, 245;
@@ -1100,76 +1095,10 @@
       updateVisibility();
     }
 
-    const pageLinksSection = document.querySelector(".siel-page-links");
-const mobileViewport = window.matchMedia("(max-width: 767px)");
-const reducedMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches;
 
-if (
-  pageLinksSection &&
-  mobileViewport.matches &&
-  !reducedMotion &&
-  "IntersectionObserver" in window
-) {
-  const buttons = Array.from(
-    pageLinksSection.querySelectorAll(".siel-page-link")
-  );
 
-  let sequenceTimers = [];
+ 
 
-  const clearSequence = () => {
-    sequenceTimers.forEach((timer) => window.clearTimeout(timer));
-    sequenceTimers = [];
-
-    buttons.forEach((button) => {
-      button.style.animationDelay = "0ms";
-      button.classList.remove("is-in-view");
-    });
-  };
-
-  const playSequence = () => {
-    clearSequence();
-
-    // Front to back, then back to front:
-    // Home, Research, Team, Publications, News,
-    // Publications, Team, Research, Home
-    const sequence = buttons;
-
-    pageLinksSection.classList.remove("is-in-view");
-    void pageLinksSection.offsetWidth;
-    pageLinksSection.classList.add("is-in-view");
-
-    sequence.forEach((button, index) => {
-      const timer = window.setTimeout(() => {
-        button.classList.remove("is-in-view");
-        void button.offsetWidth;
-        button.classList.add("is-in-view");
-      }, index * 77);
-
-      sequenceTimers.push(timer);
-    });
-  };
-
-  const pageLinksObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          playSequence();
-        } else {
-          clearSequence();
-          pageLinksSection.classList.remove("is-in-view");
-        }
-      });
-    },
-        {
-      threshold: 0.25,
-      rootMargin: "0px 0px -33% 0px"
-    }
-  );
-
-  pageLinksObserver.observe(pageLinksSection);
-}
   </script>
 </body>
 </html>
