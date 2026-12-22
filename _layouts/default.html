@@ -265,7 +265,7 @@
     }
 
     .siel-page-link.is-in-view {
-      animation: siel-button-blink 1150ms ease;
+      animation: siel-button-blink 750ms ease;
     }
     
     @keyframes siel-button-blink {
@@ -1159,7 +1159,7 @@ if (
         button.classList.remove("is-in-view");
         void button.offsetWidth;
         button.classList.add("is-in-view");
-      }, index * 600);
+      }, index * 333);
 
       sequenceTimers.push(timer);
     });
