@@ -1113,48 +1113,75 @@
     }
 
     const pageLinksSection = document.querySelector(".siel-page-links");
-    const mobileViewport = window.matchMedia("(max-width: 767px)");
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+const mobileViewport = window.matchMedia("(max-width: 767px)");
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
 
-    if (
-      pageLinksSection &&
-      mobileViewport.matches &&
-      !reducedMotion &&
-      "IntersectionObserver" in window
-    ) {
-      const buttons = Array.from(
-        pageLinksSection.querySelectorAll(".siel-page-link")
-      );
+if (
+  pageLinksSection &&
+  mobileViewport.matches &&
+  !reducedMotion &&
+  "IntersectionObserver" in window
+) {
+  const buttons = Array.from(
+    pageLinksSection.querySelectorAll(".siel-page-link")
+  );
 
-      const pageLinksObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) {
-              entry.target.classList.remove("is-in-view");
-              return;
-            }
+  let sequenceTimers = [];
 
-            const shuffled = [...buttons];
+  const clearSequence = () => {
+    sequenceTimers.forEach((timer) => window.clearTimeout(timer));
+    sequenceTimers = [];
 
-            for (let i = shuffled.length - 1; i > 0; i--) {
-              const j = Math.floor(Math.random() * (i + 1));
-              [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-            }
+    buttons.forEach((button) => {
+      button.style.animationDelay = "0ms";
+      button.classList.remove("is-in-view");
+    });
+  };
 
-            shuffled.forEach((button, index) => {
-              button.style.animationDelay = `${index * 333}ms`;
-            });
+  const playSequence = () => {
+    clearSequence();
 
-            entry.target.classList.add("is-in-view");
-          });
-        },
-        { threshold: 0.25 }
-      );
+    // Front to back, then back to front:
+    // Home, Research, Team, Publications, News,
+    // Publications, Team, Research, Home
+    const sequence = [
+      ...buttons,
+      ...buttons.slice(0, -1).reverse()
+    ];
 
-      pageLinksObserver.observe(pageLinksSection);
-    }
+    pageLinksSection.classList.remove("is-in-view");
+    void pageLinksSection.offsetWidth;
+    pageLinksSection.classList.add("is-in-view");
+
+    sequence.forEach((button, index) => {
+      const timer = window.setTimeout(() => {
+        button.classList.remove("is-in-view");
+        void button.offsetWidth;
+        button.classList.add("is-in-view");
+      }, index * 600);
+
+      sequenceTimers.push(timer);
+    });
+  };
+
+  const pageLinksObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          playSequence();
+        } else {
+          clearSequence();
+          pageLinksSection.classList.remove("is-in-view");
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  pageLinksObserver.observe(pageLinksSection);
+}
   </script>
 </body>
 </html>
