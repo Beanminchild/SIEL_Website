@@ -93,7 +93,9 @@
     .siel-header button:focus-visible,
     .siel-back-to-top:focus-visible,
     .siel-page-link:focus-visible,
-    .siel-site-footer a:focus-visible {
+    .siel-site-footer a:focus-visible,
+    .siel-footer-contact a:focus-visible,
+    .siel-footer-contact button:focus-visible {
       outline: 3px solid #8edcf5;
       outline-offset: 4px;
     }
@@ -103,6 +105,18 @@
       border-top: 1px solid rgba(255, 255, 255, 0.15);
       background: #232d5b;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .siel-page-links-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      align-items: center;
+      gap: 32px;
+    }
+
+    .siel-footer-contact {
+      display: flex;
+      justify-content: center;
     }
 
     .siel-page-links-eyebrow {
@@ -125,11 +139,17 @@
 
     .siel-page-links-list {
       display: grid;
-      grid-template-columns: repeat(5, minmax(150px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
       margin: 0;
       padding: 0;
       list-style: none;
+    }
+
+    .siel-page-links-list li:last-child {
+      display: flex;
+      grid-column: 1 / -1;
+      justify-content: flex-end;
     }
 
     .siel-page-link {
@@ -316,8 +336,272 @@
       color: #8edcf5;
     }
 
+    .siel-footer-contact .siel-profile-card {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      margin: 0;
+      padding: 3px;
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.04);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: all 0.5s ease-in-out;
+    }
+
+    .siel-footer-contact .siel-profile-mail {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 6;
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      background: transparent;
+    }
+
+    .siel-footer-contact .siel-profile-mail svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.85);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2.2;
+      transition: stroke 0.2s ease;
+    }
+
+    .siel-footer-contact .siel-profile-mail:hover svg {
+      stroke: #ffd6d4;
+    }
+
+    .siel-footer-contact .siel-profile-photo {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      z-index: 1;
+      width: calc(100% - 6px);
+      height: calc(100% - 6px);
+      overflow: hidden;
+      border-radius: 29px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.03),
+        rgba(0, 0, 0, 0.15)
+      );
+      transition: all 0.45s ease-in-out 0.15s;
+    }
+
+    .siel-footer-contact .siel-profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.45s ease-in-out 0.35s;
+    }
+
+    .siel-footer-contact .siel-profile-panel {
+      position: absolute;
+      top: 78%;
+      right: 3px;
+      bottom: 3px;
+      left: 3px;
+      z-index: 2;
+      overflow: hidden;
+      border-radius: 26px;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.55),
+        rgba(0, 0, 0, 0.65)
+      );
+      box-shadow: inset 0 -4px 12px rgba(0, 0, 0, 0.6);
+      transition: all 0.45s cubic-bezier(0.645, 0.045, 0.355, 1);
+    }
+
+    .siel-footer-contact .siel-profile-content {
+      position: absolute;
+      right: 20px;
+      bottom: 52px;
+      left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .siel-footer-contact .siel-profile-name {
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+    }
+
+    .siel-footer-contact .siel-profile-email {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.82rem;
+      line-height: 1.15;
+      text-decoration: none;
+    }
+
+    .siel-footer-contact .siel-profile-bottom {
+      position: absolute;
+      right: 16px;
+      bottom: 12px;
+      left: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .siel-footer-contact .siel-profile-socials {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .siel-footer-contact .siel-profile-socials a,
+    .siel-footer-contact .siel-profile-icon {
+      display: grid;
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      place-items: center;
+      color: #ffffff;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .siel-footer-contact .siel-profile-socials svg,
+    .siel-footer-contact .siel-profile-icon svg {
+      display: block;
+      width: 18px;
+      height: 18px;
+    }
+
+    .siel-footer-contact .siel-profile-socials a:hover {
+      opacity: 0.98;
+      transform: translateY(-2px) scale(1.06);
+    }
+
+    .siel-footer-contact .siel-profile-icon--gradient svg {
+      fill: url("#siel-footer-ig-gradient");
+    }
+
+    .siel-footer-contact .siel-profile-cta {
+      position: relative;
+      display: flex;
+      min-width: 88px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .siel-footer-contact .siel-profile-copy {
+      padding: 0.45rem 0.9rem;
+      border: 0;
+      border-radius: 20px;
+      background: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+      color: #e85c57;
+      font: inherit;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition:
+        background-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.12s ease;
+    }
+
+    .siel-footer-contact .siel-profile-copy:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, #f55d56, #e84b43);
+      color: #ffffff;
+    }
+
+    .siel-footer-contact .siel-profile-copy[data-tooltip]::after {
+      position: absolute;
+      bottom: 120%;
+      left: 50%;
+      z-index: 7;
+      padding: 6px 8px;
+      border-radius: 4px;
+      background: #333333;
+      color: #ffffff;
+      content: attr(data-tooltip);
+      font-size: 13px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%);
+      transition: opacity 150ms ease, bottom 150ms ease;
+    }
+
+    .siel-footer-contact .siel-profile-copy.show-tooltip::after {
+      bottom: 110%;
+      opacity: 0.9;
+    }
+
+    .siel-footer-contact .siel-profile-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+
+    .siel-footer-contact .siel-profile-card:hover {
+      border-top-left-radius: 55px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.7);
+    }
+
+    .siel-footer-contact .siel-profile-card:hover .siel-profile-panel,
+    .siel-footer-contact .siel-profile-card:focus-within .siel-profile-panel {
+      top: 20%;
+      border-radius: 80px 26px 26px 26px;
+      transition-delay: 0.12s;
+    }
+
+    .siel-footer-contact .siel-profile-card:hover .siel-profile-photo,
+    .siel-footer-contact .siel-profile-card:focus-within .siel-profile-photo {
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      width: 100px;
+      height: 100px;
+      aspect-ratio: 1;
+      border: 6px solid rgba(255, 214, 212, 0.22);
+      border-radius: 50%;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+      transform-origin: center left;
+    }
+
+    .siel-footer-contact .siel-profile-card:hover .siel-profile-photo img,
+    .siel-footer-contact .siel-profile-card:focus-within .siel-profile-photo img {
+      object-position: 0 25px;
+      transform: scale(2.1);
+    }
+
     .siel-back-to-top {
       display: none;
+    }
+
+    @media (max-width: 980px) and (min-width: 721px) {
+      .siel-page-links-layout {
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 24px;
+      }
+
+      .siel-page-links-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .siel-page-link {
+        min-width: 0;
+        padding-inline: 10px;
+        font-size: 16px;
+      }
     }
 
     @media (max-width: 720px) {
@@ -372,6 +656,11 @@
         padding: 30px 0;
       }
 
+      .siel-page-links-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+      }
+
       .siel-page-links-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px 10px;
@@ -393,7 +682,6 @@
       }
 
       .siel-page-links-list li:last-child {
-        display: flex;
         grid-column: 1 / -1;
         justify-content: flex-end;
       }
@@ -405,6 +693,10 @@
       .siel-page-links-list li:last-child .siel-page-link {
         width: calc(50% - 5px);
         margin: 0;
+      }
+
+      .siel-footer-contact .siel-profile-card {
+        width: min(280px, 100%);
       }
 
       .siel-back-to-top {
@@ -437,12 +729,6 @@
       .siel-back-to-top.is-left {
         right: auto;
         left: 12px;
-      }
-    }
-
-    @media (min-width: 721px) and (max-width: 980px) {
-      .siel-page-links-list {
-        grid-template-columns: repeat(3, minmax(150px, 1fr));
       }
     }
 
@@ -486,7 +772,11 @@
       .siel-page-link::after,
       .siel-page-link span,
       .siel-page-link .siel-link-arrow,
-      .siel-page-links.is-in-view .siel-page-link {
+      .siel-page-links.is-in-view .siel-page-link,
+      .siel-footer-contact .siel-profile-card,
+      .siel-footer-contact .siel-profile-photo,
+      .siel-footer-contact .siel-profile-photo img,
+      .siel-footer-contact .siel-profile-panel {
         animation: none;
         transition: none;
       }
@@ -523,56 +813,135 @@
   {{ content }}
 
   <footer class="siel-page-links" aria-labelledby="siel-page-links-heading">
-    <div class="siel-container">
-      <p class="siel-page-links-eyebrow">Explore the lab</p>
-      <h2 class="siel-page-links-heading" id="siel-page-links-heading">
-        Explore SIEL
-      </h2>
+    <div class="siel-container siel-page-links-layout">
+      <aside class="siel-footer-contact" aria-label="Contact Dr. Daniel Abebayehu">
+        <article class="siel-profile-card">
+          <svg class="siel-profile-defs" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="siel-footer-ig-gradient" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#ff7a3d"></stop>
+                <stop offset="0.6" stop-color="#e1306c"></stop>
+                <stop offset="1" stop-color="#833ab4"></stop>
+              </linearGradient>
+            </defs>
+          </svg>
 
-      <nav aria-label="Explore other pages">
-        <ul class="siel-page-links-list">
-          <li>
-            <a class="siel-page-link siel-page-link--home" href="{{ '/' | relative_url }}">
-              <span>Home</span>
-              <svg class="siel-link-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6"></path>
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a class="siel-page-link siel-page-link--research" href="{{ '/research/' | relative_url }}">
-              <span>Research</span>
-              <svg class="siel-link-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6"></path>
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a class="siel-page-link siel-page-link--team" href="{{ '/team/' | relative_url }}">
-              <span>Team</span>
-              <svg class="siel-link-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6"></path>
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a class="siel-page-link siel-page-link--publications" href="{{ '/publications/' | relative_url }}">
-              <span>Publications</span>
-              <svg class="siel-link-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6"></path>
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a class="siel-page-link siel-page-link--news" href="{{ '/' | relative_url }}#news">
-              <span>News</span>
-              <svg class="siel-link-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6"></path>
-              </svg>
-            </a>
-          </li>
-        </ul>
-      </nav>
+          <a
+            class="siel-profile-mail"
+            href="mailto:da3g@virginia.edu?subject=Query%20for%20SIEL%20Lab&amp;body=Hello%2C%20SIEL%20Lab."
+            aria-label="Email Dr. Daniel Abebayehu"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </a>
+
+          <div class="siel-profile-photo">
+            <img
+              src="https://abebayehu-lab.uvacreate.virginia.edu/public-git-repo/Home_Abebayehu_Lab_Files/danielpfpcontact5.JPG"
+              alt="Dr. Daniel Abebayehu"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="siel-profile-panel">
+            <div class="siel-profile-content">
+              <span class="siel-profile-name">Dr. Daniel Abebayehu</span>
+              <a class="siel-profile-email" href="mailto:da3g@virginia.edu">
+                da3g@virginia.edu
+              </a>
+            </div>
+
+            <div class="siel-profile-bottom">
+              <nav class="siel-profile-socials" aria-label="Social and academic links">
+                <span class="siel-profile-icon siel-profile-icon--gradient" aria-hidden="true">
+                  <svg viewBox="0 0 512 512">
+                    <path d="M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"></path>
+                  </svg>
+                </span>
+
+                <a href="https://x.com/DanAbebayehu/" target="_blank" rel="noopener noreferrer" aria-label="X">
+                  <svg viewBox="0 0 512 512" aria-hidden="true">
+                    <path fill="#ea4c89" d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                  </svg>
+                </a>
+
+                <a href="https://www.linkedin.com/in/daniel-abebayehu-15a9764b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  <svg viewBox="0 0 448 512" aria-hidden="true">
+                    <path fill="#0a66c2" d="M100.28 448H7.4V148.9h92.88zm-46.44-338a53.79 53.79 0 11.05-107.58 53.79 53.79 0 01-.05 107.58zM447.9 448h-92.68V302.4c0-34.7-12.42-58.4-43.5-58.4-23.73 0-37.89 16-44.1 31.4-2.27 5.5-2.83 13.2-2.83 20.9V448h-92.8s1.23-254.6 0-281h92.8v39.8c-.18.3-.43.6-.61.9h.61v-.9c12.3-19 34.3-46.1 83.4-46.1 60.9 0 106.6 39.8 106.6 125.3V448z"></path>
+                  </svg>
+                </a>
+
+                <a href="https://scholar.google.com/citations?user=AGJx9cYAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#ffd966" d="M12 2 1 7l11 5 9-4.09V17h2V7L12 2zm-1 11.2L3.2 9 11 5.1 18.8 9 11 13.2zM5 11.4V15c0 2.8 4.5 4.4 6 4.4s6-1.6 6-4.4v-3.6L11 15l-6-3.6z"></path>
+                  </svg>
+                </a>
+              </nav>
+
+              <div class="siel-profile-cta">
+                <button class="siel-profile-copy" type="button">
+                  Contact Us
+                </button>
+                <span class="siel-profile-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </aside>
+
+      <div class="siel-page-links-content">
+        <p class="siel-page-links-eyebrow">Explore the lab</p>
+        <h2 class="siel-page-links-heading" id="siel-page-links-heading">
+          Explore SIEL
+        </h2>
+
+        <nav aria-label="Explore other pages">
+          <ul class="siel-page-links-list">
+            <li>
+              <a class="siel-page-link siel-page-link--home" href="{{ '/' | relative_url }}">
+                <span>Home</span>
+                <svg class="siel-link-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="siel-page-link siel-page-link--research" href="{{ '/research/' | relative_url }}">
+                <span>Research</span>
+                <svg class="siel-link-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="siel-page-link siel-page-link--team" href="{{ '/team/' | relative_url }}">
+                <span>Team</span>
+                <svg class="siel-link-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="siel-page-link siel-page-link--publications" href="{{ '/publications/' | relative_url }}">
+                <span>Publications</span>
+                <svg class="siel-link-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="siel-page-link siel-page-link--news" href="{{ '/' | relative_url }}#news">
+                <span>News</span>
+                <svg class="siel-link-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </div>
   </footer>
 
@@ -621,6 +990,66 @@
 
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") setMenuOpen(false);
+      });
+    }
+
+    const footerCopyButton = document.querySelector(
+      ".siel-footer-contact .siel-profile-copy"
+    );
+    const footerCopyStatus = document.querySelector(
+      ".siel-footer-contact .siel-profile-status"
+    );
+    const footerEmail = "da3g@virginia.edu";
+    let footerTooltipTimer;
+
+    if (footerCopyButton && footerCopyStatus) {
+      const showFooterCopyMessage = (message) => {
+        footerCopyButton.dataset.tooltip = message;
+        footerCopyButton.classList.add("show-tooltip");
+        footerCopyStatus.textContent = message;
+
+        window.clearTimeout(footerTooltipTimer);
+        footerTooltipTimer = window.setTimeout(() => {
+          footerCopyButton.classList.remove("show-tooltip");
+          delete footerCopyButton.dataset.tooltip;
+          footerCopyStatus.textContent = "";
+        }, 1800);
+      };
+
+      const fallbackCopyFooterEmail = () => {
+        const textarea = document.createElement("textarea");
+        textarea.value = footerEmail;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+
+        try {
+          textarea.select();
+          return document.execCommand("copy");
+        } catch {
+          return false;
+        } finally {
+          textarea.remove();
+        }
+      };
+
+      footerCopyButton.addEventListener("click", async () => {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(footerEmail);
+            showFooterCopyMessage("Email copied");
+            return;
+          } catch {
+            // Try the fallback copy method below.
+          }
+        }
+
+        showFooterCopyMessage(
+          fallbackCopyFooterEmail()
+            ? "Email copied"
+            : "Could not copy email"
+        );
       });
     }
 
