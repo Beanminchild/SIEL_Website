@@ -628,6 +628,7 @@
     const lastPageLinkItem = document.querySelector(
       ".siel-page-links-list li:last-child"
     );
+    const lastPageLink = lastPageLinkItem?.querySelector(".siel-page-link");
 
     if (backToTop) {
       const updateVisibility = () => {
@@ -657,7 +658,16 @@
             backToTop.classList.toggle("is-left", touchedLeft);
           }
 
-          lastPageLinkItem?.classList.toggle("is-left", touchedLeft);
+          if (lastPageLink && lastPageLinkItem) {
+            const buttonBounds = lastPageLink.getBoundingClientRect();
+            const buttonIsInView =
+              buttonBounds.top < window.innerHeight &&
+              buttonBounds.bottom > 0;
+
+            if (!buttonIsInView) {
+              lastPageLinkItem.classList.toggle("is-left", touchedLeft);
+            }
+          }
         },
         { passive: true }
       );
