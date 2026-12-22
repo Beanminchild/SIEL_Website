@@ -1162,7 +1162,10 @@ if (
         }
       });
     },
-    { threshold: 0.25 }
+        {
+      threshold: 0.25,
+      rootMargin: "0px 0px -33% 0px"
+    }
   );
 
   pageLinksObserver.observe(pageLinksSection);
