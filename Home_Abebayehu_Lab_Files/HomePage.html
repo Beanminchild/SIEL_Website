@@ -970,6 +970,21 @@ permalink: /
       justify-content: flex-start;
     }
 
+    .siel-news-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    
+    .siel-news-grid--single {
+      grid-template-columns: minmax(0, 560px);
+      justify-content: center;
+    }
+
+    .siel-news-grid--two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 760px;
+      margin-inline: auto;
+    }
+
     .siel-news-label {
       color: var(--siel-accent) !important;
       font-size: 0.8rem;
@@ -1221,7 +1236,11 @@ permalink: /
         </div>
 
       {% assign visible_news = site.data.news.updates | slice: 0, 6 %}
-        <div class="siel-grid">
+        <div class="siel-grid siel-news-grid        {% if visible_news.size == 1 %}
+          siel-news-grid--single
+        {% elsif visible_news.size == 2 %}
+          siel-news-grid--two
+        {% endif %}">
           {% for item in visible_news %}
             <article class="siel-card siel-news-card">
               <p class="siel-news-label">Lab update</p>
