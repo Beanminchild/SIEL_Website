@@ -99,9 +99,152 @@
 
     .siel-header a:focus-visible,
     .siel-header button:focus-visible,
-    .siel-back-to-top:focus-visible {
+    .siel-back-to-top:focus-visible,
+    .siel-page-link:focus-visible {
       outline: 3px solid #8edcf5;
       outline-offset: 4px;
+    }
+
+    .siel-page-links {
+      padding-block: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(10, 14, 17, 0.42);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .siel-page-links h2 {
+      margin: 0 0 18px;
+      color: #f4f7fa;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    .siel-page-links-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .siel-page-link {
+      --link-accent: #8edcf5;
+
+      position: relative;
+      display: flex;
+      min-height: 54px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      overflow: hidden;
+      padding: 12px 40px 12px 20px;
+      border: 2px solid var(--link-accent);
+      border-radius: 999px;
+      color: var(--link-accent);
+      background: transparent;
+      box-shadow: 0 0 0 0 var(--link-accent);
+      font-size: 0.95rem;
+      font-weight: 650;
+      text-align: center;
+      text-decoration: none;
+      transition:
+        color 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+        border-radius 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+        box-shadow 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+        transform 0.2s ease;
+      isolation: isolate;
+    }
+
+    .siel-page-link::before {
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      left: 50%;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--link-accent);
+      content: "";
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0);
+      transition:
+        transform 0.65s cubic-bezier(0.23, 1, 0.32, 1),
+        opacity 0.3s ease;
+    }
+
+    .siel-page-link span {
+      position: relative;
+      z-index: 1;
+      transform: translateX(-6px);
+      transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .siel-page-link svg {
+      position: absolute;
+      z-index: 1;
+      right: 14px;
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+      transition:
+        color 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+        transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .siel-page-link:hover,
+    .siel-page-link:focus-visible,
+    .siel-page-link.in-view {
+      border-radius: 12px;
+      color: #18212a;
+      box-shadow: 0 0 0 5px transparent;
+    }
+
+    .siel-page-link:hover::before,
+    .siel-page-link:focus-visible::before,
+    .siel-page-link.in-view::before {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(16);
+    }
+
+    .siel-page-link:hover span,
+    .siel-page-link:focus-visible span,
+    .siel-page-link.in-view span {
+      transform: translateX(0);
+    }
+
+    .siel-page-link:hover svg,
+    .siel-page-link:focus-visible svg,
+    .siel-page-link.in-view svg {
+      transform: translateX(4px);
+    }
+
+    .siel-page-link:active {
+      transform: scale(0.97);
+    }
+
+    .siel-page-link--home {
+      --link-accent: #8edcf5;
+    }
+
+    .siel-page-link--research {
+      --link-accent: #a7e8bd;
+    }
+
+    .siel-page-link--team {
+      --link-accent: #f4a7a7;
+    }
+
+    .siel-page-link--publications {
+      --link-accent: #f6c177;
+    }
+
+    .siel-page-link--news {
+      --link-accent: #c4b5fd;
     }
 
     @media (max-width: 720px) {
@@ -185,8 +328,27 @@
         display: block;
         padding: 11px 0;
       }
-    }
 
+      .siel-page-links {
+        padding-block: 26px;
+      }
+
+      .siel-page-links-list {
+        gap: 10px;
+      }
+
+      .siel-page-link {
+        min-height: 52px;
+        padding-inline: 12px 34px;
+        font-size: 0.9rem;
+      }
+
+      .siel-page-link svg {
+        right: 10px;
+        width: 18px;
+        height: 18px;
+      }
+    }
 
     @media (min-width: 721px) {
       .siel-back-to-top {
@@ -211,14 +373,23 @@
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
       }
-    
+
       .siel-back-to-top.is-visible {
         display: grid;
       }
-    
+
       .siel-back-to-top.is-left {
         right: auto;
         left: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .siel-page-link,
+      .siel-page-link::before,
+      .siel-page-link span,
+      .siel-page-link svg {
+        transition: none;
       }
     }
   </style>
@@ -249,6 +420,56 @@
   </header>
 
   {{ content }}
+
+  <footer class="siel-page-links" aria-labelledby="siel-page-links-heading">
+    <div class="siel-container">
+      <h2 id="siel-page-links-heading">Explore SIEL</h2>
+      <nav aria-label="Explore other pages">
+        <ul class="siel-page-links-list">
+          <li>
+            <a class="siel-page-link siel-page-link--home" href="{{ '/' | relative_url }}">
+              <span>Home</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="siel-page-link siel-page-link--research" href="{{ '/research/' | relative_url }}">
+              <span>Research</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="siel-page-link siel-page-link--team" href="{{ '/team/' | relative_url }}">
+              <span>Team</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="siel-page-link siel-page-link--publications" href="{{ '/publications/' | relative_url }}">
+              <span>Publications</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="siel-page-link siel-page-link--news" href="{{ '/' | relative_url }}#news">
+              <span>News</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
 
   <button
     class="siel-back-to-top"
@@ -310,16 +531,14 @@
         "touchstart",
         (event) => {
           if (backToTop.classList.contains("is-visible")) return;
-      
+
           const touchX = event.changedTouches[0]?.clientX;
           if (touchX === undefined) return;
-      
+
           backToTop.classList.toggle("is-left", touchX < window.innerWidth / 2);
         },
         { passive: true }
       );
-
-     
 
       backToTop.addEventListener("click", () => {
         const reducedMotion = window.matchMedia(
@@ -333,6 +552,29 @@
       });
 
       updateVisibility();
+    }
+
+    const pageLinks = document.querySelectorAll(".siel-page-link");
+    const mobileViewport = window.matchMedia("(max-width: 767px)");
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (
+      mobileViewport.matches &&
+      !reducedMotion &&
+      "IntersectionObserver" in window
+    ) {
+      const pageLinkObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle("in-view", entry.isIntersecting);
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      pageLinks.forEach((link) => pageLinkObserver.observe(link));
     }
   </script>
 </body>
