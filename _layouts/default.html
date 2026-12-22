@@ -1,6 +1,3 @@
-Here’s the full updated `default.html`. On mobile, the button section now triggers a staggered glow-and-pop sequence as it scrolls into view. The sequence can replay when you scroll away and back; hover behavior remains available afterward.
-
-```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -108,10 +105,21 @@ Here’s the full updated `default.html`. On mobile, the button section now trig
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
+    .siel-page-links-eyebrow {
+      margin: 0 0 8px;
+      color: #8edcf5;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
     .siel-page-links-heading {
       margin: 0 0 22px;
       color: #f4f7fa;
-      font-size: 1.1rem;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      line-height: 1.2;
       text-align: center;
     }
 
@@ -396,7 +404,6 @@ Here’s the full updated `default.html`. On mobile, the button section now trig
       }
 
       .siel-page-link .siel-link-arrow {
-        right: 0;
         width: 18px;
         height: 18px;
       }
@@ -527,6 +534,7 @@ Here’s the full updated `default.html`. On mobile, the button section now trig
 
   <footer class="siel-page-links" aria-labelledby="siel-page-links-heading">
     <div class="siel-container">
+      <p class="siel-page-links-eyebrow">Explore the lab</p>
       <h2 class="siel-page-links-heading" id="siel-page-links-heading">
         Explore SIEL
       </h2>
@@ -703,4 +711,3 @@ Here’s the full updated `default.html`. On mobile, the button section now trig
   </script>
 </body>
 </html>
-```
