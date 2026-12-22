@@ -268,6 +268,14 @@
       --accent-rgb: 196, 181, 253;
     }
 
+    .siel-site-footer {
+      padding-block: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      color: #c5d0d8;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
     .siel-back-to-top {
       display: none;
     }
@@ -483,7 +491,6 @@
               </svg>
             </a>
           </li>
-
           <li>
             <a class="siel-page-link siel-page-link--research" href="{{ '/research/' | relative_url }}">
               <span>Research</span>
@@ -492,7 +499,6 @@
               </svg>
             </a>
           </li>
-
           <li>
             <a class="siel-page-link siel-page-link--team" href="{{ '/team/' | relative_url }}">
               <span>Team</span>
@@ -501,7 +507,6 @@
               </svg>
             </a>
           </li>
-
           <li>
             <a class="siel-page-link siel-page-link--publications" href="{{ '/publications/' | relative_url }}">
               <span>Publications</span>
@@ -510,7 +515,6 @@
               </svg>
             </a>
           </li>
-
           <li>
             <a class="siel-page-link siel-page-link--news" href="{{ '/' | relative_url }}#news">
               <span>News</span>
@@ -521,6 +525,12 @@
           </li>
         </ul>
       </nav>
+    </div>
+  </footer>
+
+  <footer class="siel-site-footer">
+    <div class="siel-container">
+      Stromal Immuno-Engineering Laboratory · University of Virginia · Website Developed by <a href="https://dly.to/l2E5aopKgJT" target="_blank" rel="noopener noreferrer">Zach End</a>
     </div>
   </footer>
 
@@ -627,15 +637,10 @@
       const pageLinkObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            entry.target.classList.toggle(
-              "in-view",
-              entry.isIntersecting
-            );
+            entry.target.classList.toggle("in-view", entry.isIntersecting);
           });
         },
-        {
-          threshold: 0.55
-        }
+        { threshold: 0.55 }
       );
 
       pageLinks.forEach((link, index) => {
