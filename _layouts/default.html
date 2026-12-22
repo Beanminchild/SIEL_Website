@@ -1,3 +1,6 @@
+Here’s the full updated `default.html`. On mobile, the button section now triggers a staggered glow-and-pop sequence as it scrolls into view. The sequence can replay when you scroll away and back; hover behavior remains available afterward.
+
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -199,8 +202,7 @@
     }
 
     .siel-page-link:hover,
-    .siel-page-link:focus-visible,
-    .siel-page-link.in-view {
+    .siel-page-link:focus-visible {
       border-radius: 8px;
       box-shadow:
         0 0 18px rgba(var(--accent-rgb), 0.45),
@@ -214,34 +216,73 @@
     }
 
     .siel-page-link:hover::before,
-    .siel-page-link:focus-visible::before,
-    .siel-page-link.in-view::before {
+    .siel-page-link:focus-visible::before {
       height: 34px;
       transform: rotate(-45deg) translateY(-3px);
     }
 
     .siel-page-link:hover::after,
-    .siel-page-link:focus-visible::after,
-    .siel-page-link.in-view::after {
+    .siel-page-link:focus-visible::after {
       border-left-width: 22px;
     }
 
     .siel-page-link:hover span,
-    .siel-page-link:focus-visible span,
-    .siel-page-link.in-view span {
+    .siel-page-link:focus-visible span {
       letter-spacing: 1.5px;
       transform: translateX(-3px);
     }
 
     .siel-page-link:hover .siel-link-arrow,
-    .siel-page-link:focus-visible .siel-link-arrow,
-    .siel-page-link.in-view .siel-link-arrow {
+    .siel-page-link:focus-visible .siel-link-arrow {
       transform: translateX(7px);
     }
 
     .siel-page-link:active {
       box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.55);
       transform: translateY(-1px) scale(0.97);
+    }
+
+    .siel-page-links.is-in-view .siel-page-link {
+      animation: siel-button-blink 700ms ease;
+    }
+
+    .siel-page-links-list li:nth-child(2) .siel-page-link {
+      animation-delay: 140ms;
+    }
+
+    .siel-page-links-list li:nth-child(3) .siel-page-link {
+      animation-delay: 280ms;
+    }
+
+    .siel-page-links-list li:nth-child(4) .siel-page-link {
+      animation-delay: 420ms;
+    }
+
+    .siel-page-links-list li:nth-child(5) .siel-page-link {
+      animation-delay: 560ms;
+    }
+
+    @keyframes siel-button-blink {
+      0%,
+      100% {
+        filter: brightness(1);
+        transform: translateY(0) scale(1);
+        box-shadow: none;
+      }
+
+      25%,
+      65% {
+        filter: brightness(1.55);
+        transform: translateY(-4px) scale(1.03);
+        box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.65);
+      }
+
+      45%,
+      85% {
+        filter: brightness(0.9);
+        transform: translateY(0) scale(1);
+        box-shadow: none;
+      }
     }
 
     .siel-page-link--home {
@@ -447,7 +488,9 @@
       .siel-page-link::before,
       .siel-page-link::after,
       .siel-page-link span,
-      .siel-page-link .siel-link-arrow {
+      .siel-page-link .siel-link-arrow,
+      .siel-page-links.is-in-view .siel-page-link {
+        animation: none;
         transition: none;
       }
     }
@@ -631,31 +674,33 @@
       updateVisibility();
     }
 
-    const pageLinks = document.querySelectorAll(".siel-page-link");
+    const pageLinksSection = document.querySelector(".siel-page-links");
     const mobileViewport = window.matchMedia("(max-width: 767px)");
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
     if (
+      pageLinksSection &&
       mobileViewport.matches &&
       !reducedMotion &&
       "IntersectionObserver" in window
     ) {
-      const pageLinkObserver = new IntersectionObserver(
+      const pageLinksObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            entry.target.classList.toggle("in-view", entry.isIntersecting);
+            entry.target.classList.toggle(
+              "is-in-view",
+              entry.isIntersecting
+            );
           });
         },
-        { threshold: 0.55 }
+        { threshold: 0.25 }
       );
 
-      pageLinks.forEach((link, index) => {
-        link.style.transitionDelay = `${index * 45}ms`;
-        pageLinkObserver.observe(link);
-      });
+      pageLinksObserver.observe(pageLinksSection);
     }
   </script>
 </body>
 </html>
+```
