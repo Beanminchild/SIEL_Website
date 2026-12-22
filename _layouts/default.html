@@ -254,22 +254,6 @@
       animation: siel-button-blink 700ms ease;
     }
 
-    .siel-page-links-list li:nth-child(2) .siel-page-link {
-      animation-delay: 140ms;
-    }
-
-    .siel-page-links-list li:nth-child(3) .siel-page-link {
-      animation-delay: 280ms;
-    }
-
-    .siel-page-links-list li:nth-child(4) .siel-page-link {
-      animation-delay: 420ms;
-    }
-
-    .siel-page-links-list li:nth-child(5) .siel-page-link {
-      animation-delay: 560ms;
-    }
-
     @keyframes siel-button-blink {
       0%,
       100% {
@@ -694,13 +678,30 @@
       !reducedMotion &&
       "IntersectionObserver" in window
     ) {
+      const buttons = Array.from(
+        pageLinksSection.querySelectorAll(".siel-page-link")
+      );
+
       const pageLinksObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            entry.target.classList.toggle(
-              "is-in-view",
-              entry.isIntersecting
-            );
+            if (!entry.isIntersecting) {
+              entry.target.classList.remove("is-in-view");
+              return;
+            }
+
+            const shuffled = [...buttons];
+
+            for (let i = shuffled.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+
+            shuffled.forEach((button, index) => {
+              button.style.animationDelay = `${index * 140}ms`;
+            });
+
+            entry.target.classList.add("is-in-view");
           });
         },
         { threshold: 0.25 }
