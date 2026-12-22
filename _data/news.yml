@@ -16,3 +16,10 @@ updates:
 
       Read , lines 1225 to 1245
       Completed with input:
+  - heading: No News Times Three!
+    text: >-
+      Search for `siel-news-grid|visible_news` Read , lines 960 to 995 Completed
+      with input: { "path":
+      "/workspaces/SIEL_Website/Home_Abebayehu_Lab_Files/HomePage.html",
+      "view_range": [ 960, 995 ] } Read , lines 1225 to 1245 Completed with
+      input: hello world hel
