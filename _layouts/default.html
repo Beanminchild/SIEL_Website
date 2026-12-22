@@ -1145,10 +1145,7 @@ if (
     // Front to back, then back to front:
     // Home, Research, Team, Publications, News,
     // Publications, Team, Research, Home
-    const sequence = [
-      ...buttons,
-      ...buttons.slice(0, -1).reverse()
-    ];
+    const sequence = buttons;
 
     pageLinksSection.classList.remove("is-in-view");
     void pageLinksSection.offsetWidth;
