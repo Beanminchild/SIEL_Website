@@ -393,12 +393,18 @@
       }
 
       .siel-page-links-list li:last-child {
+        display: flex;
         grid-column: 1 / -1;
+        justify-content: flex-end;
+      }
+
+      .siel-page-links-list li:last-child.is-left {
+        justify-content: flex-start;
       }
 
       .siel-page-links-list li:last-child .siel-page-link {
         width: calc(50% - 5px);
-        margin-inline: auto;
+        margin: 0;
       }
 
       .siel-back-to-top {
@@ -619,6 +625,9 @@
     }
 
     const backToTop = document.querySelector("[data-back-to-top]");
+    const lastPageLinkItem = document.querySelector(
+      ".siel-page-links-list li:last-child"
+    );
 
     if (backToTop) {
       const updateVisibility = () => {
@@ -639,15 +648,16 @@
       document.addEventListener(
         "touchstart",
         (event) => {
-          if (backToTop.classList.contains("is-visible")) return;
-
           const touchX = event.changedTouches[0]?.clientX;
           if (touchX === undefined) return;
 
-          backToTop.classList.toggle(
-            "is-left",
-            touchX < window.innerWidth / 2
-          );
+          const touchedLeft = touchX < window.innerWidth / 2;
+
+          if (!backToTop.classList.contains("is-visible")) {
+            backToTop.classList.toggle("is-left", touchedLeft);
+          }
+
+          lastPageLinkItem?.classList.toggle("is-left", touchedLeft);
         },
         { passive: true }
       );
