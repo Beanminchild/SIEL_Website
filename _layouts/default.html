@@ -265,20 +265,18 @@
     }
 
     .siel-page-link.is-in-view {
-      animation: siel-button-blink 220ms ease;
+      animation: siel-button-reveal 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
     }
     
-    @keyframes siel-button-blink {
-      0%, 100% {
-        filter: brightness(1);
-        transform: translateY(0) scale(1);
-        box-shadow: none;
+    @keyframes siel-button-reveal {
+      from {
+        opacity: 0.7;
+        transform: translateY(8px);
       }
     
-      50% {
-        filter: brightness(1.55);
-        transform: translateY(-4px) scale(1.03);
-        box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.65);
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
     }
     .siel-page-link--home {
@@ -1147,7 +1145,7 @@ if (
         button.classList.remove("is-in-view");
         void button.offsetWidth;
         button.classList.add("is-in-view");
-      }, index * 256);
+      }, index * 77);
 
       sequenceTimers.push(timer);
     });
