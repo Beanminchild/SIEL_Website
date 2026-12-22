@@ -325,14 +325,32 @@
       }
 
       .siel-page-links-list {
-        grid-template-columns: 1fr;
-        gap: 14px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 10px;
       }
 
       .siel-page-link {
-        width: calc(100% - 8px);
+        box-sizing: border-box;
+        width: 100%;
         min-width: 0;
         min-height: 58px;
+        margin: 0;
+        padding-inline: 8px;
+        font-size: 14px;
+      }
+
+      .siel-page-link .siel-link-arrow {
+        right: 0;
+        width: 18px;
+        height: 18px;
+      }
+
+      .siel-page-links-list li:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .siel-page-links-list li:last-child .siel-page-link {
+        width: calc(50% - 5px);
         margin-inline: auto;
       }
 
