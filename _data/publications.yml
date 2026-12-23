@@ -1,4 +1,27 @@
 items:
+  - badge: iScience 2026
+    title: >-
+      Extracellular matrix composition and stiffness regulates progesterone
+      responsiveness and decidualization
+    authors: Danielle Klunk, Laura Homewood MD, Daniel Abebayehu PhD · Article 117009
+    takeaway: >-
+      Stiffer endometrial tissue displays altered PR signaling and enriched
+      fibronectin
+
+      Stiffer substrates inhibit progesterone responsiveness and decidualization
+
+      ECM ligands regulate the stabilization of decidualization
+
+      Stiffer endometriosis lesions possess more fibronectin and less
+      decidualization
+    why_it_matters: >-
+      Endometrial disorders impact the uterine lining and can promote ectopic
+      endometrial tissue growth. A key feature of endometrial disorders is
+      unresponsiveness to hormonal treatments due to progesterone resistance.
+      These data demonstrate a role for the lesion microenvironment in the
+      mechanism of inhibited decidualization and progesterone responses.
+    link_text: View Publication Here
+    link_url: https://www.sciencedirect.com/science/article/pii/S2589004226023874
   - badge: Matrix Biology Plus · 2025
     title: Crosstalk Between T Cells and Fibroblasts in Biomaterial-Mediated Fibrosis
     authors: Kibet, Mathew & Daniel Abebayehu · Article 100172
@@ -36,26 +59,3 @@ items:
     footer_note: Publisher’s version · Last updated August 22, 2025
     link_text: View publications
     link_url: https://uva.theopenscholar.com/abebayehu-lab/publications
-  - badge: iScience 2026
-    title: >-
-      Extracellular matrix composition and stiffness regulates progesterone
-      responsiveness and decidualization
-    authors: Danielle Klunk, Laura Homewood MD, Daniel Abebayehu PhD · Article 117009
-    takeaway: >-
-      Stiffer endometrial tissue displays altered PR signaling and enriched
-      fibronectin
-
-      Stiffer substrates inhibit progesterone responsiveness and decidualization
-
-      ECM ligands regulate the stabilization of decidualization
-
-      Stiffer endometriosis lesions possess more fibronectin and less
-      decidualization
-    why_it_matters: >-
-      Endometrial disorders impact the uterine lining and can promote ectopic
-      endometrial tissue growth. A key feature of endometrial disorders is
-      unresponsiveness to hormonal treatments due to progesterone resistance.
-      These data demonstrate a role for the lesion microenvironment in the
-      mechanism of inhibited decidualization and progesterone responses.
-    link_text: View Publication Here
-    link_url: https://www.sciencedirect.com/science/article/pii/S2589004226023874
