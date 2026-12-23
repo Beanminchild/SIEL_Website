@@ -327,7 +327,7 @@
       transition: all 0.5s ease-in-out;
     }
 
-    
+  
 
     .siel-footer-contact .siel-profile-mail {
       position: absolute;
@@ -339,6 +339,8 @@
       height: 32px;
       place-items: center;
       background: transparent;
+      opacity: 0;
+      transition: opacity 0.2s ease;
     }
 
     .siel-footer-contact .siel-profile-mail svg {
@@ -406,6 +408,8 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      opacity: 0;
+      transition: opacity 0.15s ease;
     }
 
     .siel-footer-contact .siel-profile-name {
@@ -415,16 +419,13 @@
       text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
     }
 
-    .siel-footer-contact .siel-profile-content {
-      /* existing rules */
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
+   
     
     .siel-footer-contact .siel-profile-card:hover .siel-profile-content,
-    .siel-footer-contact .siel-profile-card:focus-within .siel-profile-content {
+    .siel-footer-contact .siel-profile-card:focus-within .siel-profile-content,
+    .siel-footer-contact .siel-profile-card.in-view .siel-profile-content {
       opacity: 1;
-      transition-delay: 0.57s; /* panel's 0.12s delay + 0.45s animation */
+      transition-delay: 0.57s;
     }
 
     .siel-footer-contact .siel-profile-email {
@@ -548,14 +549,16 @@
     }
 
     .siel-footer-contact .siel-profile-card:hover .siel-profile-panel,
-    .siel-footer-contact .siel-profile-card:focus-within .siel-profile-panel {
+    .siel-footer-contact .siel-profile-card:focus-within .siel-profile-panel,
+    .siel-footer-contact .siel-profile-card.in-view .siel-profile-panel {
       top: 20%;
       border-radius: 80px 26px 26px 26px;
       transition-delay: 0.12s;
     }
 
     .siel-footer-contact .siel-profile-card:hover .siel-profile-photo,
-    .siel-footer-contact .siel-profile-card:focus-within .siel-profile-photo {
+    .siel-footer-contact .siel-profile-card:focus-within .siel-profile-photo,
+    .siel-footer-contact .siel-profile-card.in-view .siel-profile-photo {
       top: 10px;
       left: 10px;
       z-index: 3;
@@ -569,7 +572,8 @@
     }
 
     .siel-footer-contact .siel-profile-card:hover .siel-profile-photo img,
-    .siel-footer-contact .siel-profile-card:focus-within .siel-profile-photo img {
+    .siel-footer-contact .siel-profile-card:focus-within .siel-profile-photo img,
+    .siel-footer-contact .siel-profile-card.in-view .siel-profile-photo img  {
       object-position: 0 25px;
       transform: scale(2.1);
     }
@@ -1112,7 +1116,19 @@
       updateVisibility();
     }
 
+const contactCard = document.querySelector(
+  ".siel-footer-contact .siel-profile-card"
+);
 
+if (contactCard && "IntersectionObserver" in window) {
+  const contactObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle("in-view", entry.isIntersecting);
+    });
+  }, { threshold: 0.5 });
+
+  contactObserver.observe(contactCard);
+}
 
  
 
