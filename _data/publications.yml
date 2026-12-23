@@ -5,21 +5,37 @@ items:
       responsiveness and decidualization
     authors: Danielle Klunk, Laura Homewood MD, Daniel Abebayehu PhD · Article 117009
     takeaway: >-
-      Stiffer endometrial tissue displays altered PR signaling and enriched
-      fibronectin
-
-      Stiffer substrates inhibit progesterone responsiveness and decidualization
-
-      ECM ligands regulate the stabilization of decidualization
-
-      Stiffer endometriosis lesions possess more fibronectin and less
-      decidualization
+      We determined that ECM ligands modulate decidualization, with laminin
+      slowing secretory responses in favor of stabilizing upstream FOXO1 and
+      WNT4 signaling, while fibronectin produces quicker but less stable
+      differentiation. Stiff matrices override these ECM cues and inhibit
+      decidualization across ligands. Furthermore, these findings mirror
+      activity in endometriotic lesions, with lesions across the stiffest sites
+      displaying greater fibronectin expression and lower decidualization.
     why_it_matters: >-
       Endometrial disorders impact the uterine lining and can promote ectopic
       endometrial tissue growth. A key feature of endometrial disorders is
       unresponsiveness to hormonal treatments due to progesterone resistance.
       These data demonstrate a role for the lesion microenvironment in the
       mechanism of inhibited decidualization and progesterone responses.
+    components:
+      - lead: ECM Ligands
+        text: "Fibronectin (FN1), Collagen (COL1A1), Laminin (LAMA1) "
+      - lead: Decidualization Markers
+        text: >-
+          FOXO1, Progesterone Receptor Isoforms, phosphorylated Akt, PLZF,
+          Prolactin (secreted), WNT4
+    mechanisms:
+      - text: >
+          Stiffer endometrial tissue displays altered PR signaling and enriched
+          fibronectin
+      - text: >-
+          Stiffer substrates inhibit progesterone responsiveness and
+          decidualization
+      - text: ECM ligands regulate the stabilization of decidualization
+      - text: >-
+          Stiffer endometriosis lesions possess more fibronectin and less
+          decidualization
     link_text: View Publication Here
     link_url: https://www.sciencedirect.com/science/article/pii/S2589004226023874
   - badge: Matrix Biology Plus · 2025
