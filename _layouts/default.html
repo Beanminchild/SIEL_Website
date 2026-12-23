@@ -1120,7 +1120,13 @@ const contactCard = document.querySelector(
   ".siel-footer-contact .siel-profile-card"
 );
 
-if (contactCard && "IntersectionObserver" in window) {
+const mobileViewport = window.matchMedia("(max-width: 720px)");
+
+if (
+  contactCard &&
+  mobileViewport.matches &&
+  "IntersectionObserver" in window
+) { 
   const contactObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       entry.target.classList.toggle("in-view", entry.isIntersecting);
@@ -1129,6 +1135,7 @@ if (contactCard && "IntersectionObserver" in window) {
 
   contactObserver.observe(contactCard);
 }
+
 
  
 
